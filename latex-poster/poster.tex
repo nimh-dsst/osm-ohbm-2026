@@ -1,0 +1,101 @@
+\documentclass{article}
+\input{preamble.tex}
+\title{Who funds Open Science? Tracking data sharing in publications across major funders}
+\authors{Josh Lawrimore\textsuperscript{1}, Christoph Li\textsuperscript{2}, Dustin Moraczewski\textsuperscript{2}, Adam Thomas\textsuperscript{2}}
+\affiliations{\textsuperscript{1}Clinical Monitoring Research Program Directorate, Frederick National Laboratory for Cancer Research. \textsuperscript{2}Data Science \& Sharing Team, National Institute of Mental Health.}
+\QRcode{https://www.opensciencemetrics.org}
+\addbibresource{references.bib}
+\begin{document}
+\begin{poster}
+
+    % ===================== LEFT COLUMN =====================
+    \posterbox[
+        title={Introduction},
+        pos={Start},
+        label={Intro},
+        color={COL1},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{
+        Open data sharing is central to the reproducibility and transparency of biomedical research, anchored by the FAIR principles for data stewardship~\cite{Wilkinson2016}. Funders, journals, and institutions increasingly \emph{mandate} sharing, yet measuring compliance at population scale remains difficult.
+        \medskip
+
+        Text-mining the XML versions of open access articles systematically \emph{undercounts} data sharing: availability statements are often added late in production or appear in sections omitted from XML. In a landmark XML-based survey, open data rates reached only ${\sim}$15\% by 2020~\cite{Serghiou2021-pl}.
+        \medskip
+
+        We measure open data sharing across ${\sim}$784{,}000 recent biomedical articles using a \textbf{PDF-first} detection pipeline, then benchmark rates across major funders and journals.
+    }
+
+    \posterbox[
+        title={Methods},
+        pos={Intro.south-|Start},
+        label={Methods},
+        color={COL2},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{\begin{itemize}
+        \item \num{784262} open access PubMed Central articles, January 2024 -- June 2025.
+        \item Full text from \num{256660} PDFs (32.7\%) via \textbf{MinerU}~\cite{Wang2024mineru}; remaining \num{527602} (67.3\%) from PMC XML.
+        \item Open data \& open code statements detected with \textbf{oddpub v7.2.3}~\cite{Riedel2020} via curated pattern matching.
+        \item Funder, journal, and institution metadata from \textbf{OpenAlex}~\cite{Priem2022}; 816 funders normalized (e.g.\ NIH institutes aggregated to parent).
+        \item Journal-level \textbf{correction factors} from head-to-head PDF vs.\ XML comparison applied to XML-only articles; 95\% Wilson score confidence intervals.
+        \item Cross-sectional, descriptive design: reported differences are \emph{associations}, not causal policy effects.
+        \item Recent mandates for data availability statements can lower the sensitivity of detection tools~\cite{Iarkaeva2024-wo}.
+        \item All results explorable via an interactive dashboard at \texttt{opensciencemetrics.org}.
+    \end{itemize}
+    }
+
+    \posterbox[
+        title={References},
+        pos={Methods.south-|Start},
+        label={References},
+        color={COL3},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{\AtNextBibliography{\fontsize{24pt}{29pt}\selectfont}\printbibliography[heading=none]}
+
+    % ===================== RIGHT COLUMN =====================
+    \posterbox[
+        title={Key Findings},
+        pos={Intro.east|-Start},
+        label={Takeaways},
+        color={COL4},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{\begin{itemize}
+        \item Overall open data rate \textbf{8.7\%}, rising to \textbf{16.6\%} among funded articles.
+        \item \textbf{More than tenfold} variation across funders and journals.
+        \item PDF-based detection finds \textbf{${\sim}$52\% more} data sharing statements than XML alone.
+        \item Major funders reach observed rates above 20\% (corrected up to ${\sim}$28\%); top journals reach 70--86\% observed, with corrected estimates up to \textbf{92.9\%} (Nature Genetics).
+        \item Data sharing rates vary \emph{consistently} by funder --- helping funders learn which policies and practices most effectively incentivize sharing.
+    \end{itemize}
+    }
+
+    \posterbox[
+        title={Results},
+        pos={Takeaways.south-|Intro.east},
+        label={Results},
+        color={COL5},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{
+        \begin{center}
+            \includegraphics[width=\linewidth]{figures/funders_open_data_2024_2025.png}
+            \captionof{figure}{Open data rates among major biomedical funders (2024--2025 research articles). Bars show the observed rate (solid) and the corrected estimate (lighter shade) after journal-level PDF vs.\ XML correction; error bars are 95\% Wilson confidence intervals. Bar color encodes funded-article count on a log scale (yellow = fewer, red = more). Dashed line marks the 16.6\% funded-article baseline.}
+        \end{center}
+        \medskip
+
+        Open data rates varied substantially across the 816 funders analyzed. Funders in data-intensive fields and those with strong cultures of openness (e.g.\ EMBL, SciLifeLab, the Francis Crick Institute) reached rates two to three times the funded-article baseline, while the largest funders sat closer to the baseline.
+    }
+
+    \posterbox[
+        title={Discussion},
+        pos={Results.south-|Intro.east},
+        label={Discussion},
+        color={COL6},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{\begin{itemize}
+        \item Variation clusters by \textbf{disciplinary norms} (genomics and psychology journals lead) and by funder/journal policy \textbf{stringency and enforcement} --- not the mere existence of a mandate.
+        \item Detecting a \emph{statement} is not the same as verifying \emph{accessible} data; reported rates are upper bounds on genuine availability. External validation also suggests current rates are conservative~\cite{Deeb2025-iw}.
+        \item Because funders and journals are not randomly assigned to articles, differences reflect a confounded mix of policy, discipline, infrastructure, and self-selection.
+        \item \textbf{Future work:} expand PDF coverage and extend the window to enable longitudinal analysis of policy changes (e.g.\ the 2023 NIH Data Management \& Sharing Policy).
+    \end{itemize}
+    }
+
+\end{poster}
+\end{document}

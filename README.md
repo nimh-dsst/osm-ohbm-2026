@@ -1,0 +1,71 @@
+# Open Science Metrics - OHBM 2026 Poster
+
+**Conference:** Organization for Human Brain Mapping (OHBM) 2026 Annual Meeting
+**Location:** Bordeaux, France (Palais 2 l'Atlantique)
+**Dates:** June 15-18, 2026
+**Format:** A0 portrait poster (LaTeX)
+
+## Overview
+
+This repository contains the LaTeX source for the OSM poster presented at OHBM
+2026: *Who funds Open Science? A dashboard to track data sharing in publications
+across major funders.* The poster summarizes a cross-sectional analysis of
+~784,000 open access biomedical research articles (Jan 2024 - Jun 2025),
+measuring open data sharing rates across major funders and journals using a
+PDF-first detection pipeline (MinerU + oddpub v7.2.3) with OpenAlex metadata.
+
+Full results are explorable at the interactive dashboard:
+https://www.opensciencemetrics.org
+
+## Repository Structure
+
+```
+osm-ohbm-2026/
+├── latex-poster/
+│   ├── poster.tex        # Poster content (boxes, layout)
+│   ├── preamble.tex      # A0 portrait setup, colors, fonts, macros
+│   ├── references.bib    # Cited references
+│   └── figures/          # Funder figure + institutional logos
+├── Makefile              # `make compile` -> latex-poster/poster.pdf
+├── LICENSE               # CC0 1.0
+└── README.md
+```
+
+## Building the Poster
+
+Requires `tectonic` (and `biber`), available in the shared OSM venv
+(`~/proj/osm/venv/bin/`):
+
+```bash
+make compile          # builds latex-poster/poster.pdf
+make clean            # removes LaTeX auxiliary files
+```
+
+The poster is sized for **A0 portrait** (841 mm x 1189 mm), per OHBM 2026
+requirements (vertical orientation, must not exceed A0).
+
+## Methodology (summary)
+
+- ~784,262 open access PMC articles, Jan 2024 - Jun 2025
+- Full text from ~257k PDFs via MinerU; remainder from PMC XML
+- Open data / open code statements detected with oddpub v7.2.3
+- Funder, journal, institution metadata from OpenAlex (816 funders normalized)
+- Journal-level correction factors (head-to-head PDF vs XML) with 95% Wilson CIs
+
+## Key Findings
+
+- Overall open data rate: 8.7% (16.6% among funded articles)
+- More than tenfold variation across funders and journals
+- PDF-based detection finds ~52% more data sharing statements than XML alone
+- Corrected journal estimates reach up to 92.9% (Nature Genetics)
+
+## Related Repositories
+
+- [open-science-metrics](https://github.com/nimh-dsst/open-science-metrics) - meta-repo
+- [osm-icssi-2026](https://github.com/nimh-dsst/osm-icssi-2026) - ICSSI 2026 extended abstract
+- [osm-2025-12-poster-incf](https://github.com/nimh-dsst/osm-2025-12-poster-incf) - INCF 2025 poster
+- [osm-dashboard](https://github.com/nimh-dsst/osm-dashboard) - interactive dashboard
+
+## License
+
+CC0 1.0 Universal (public domain dedication). See [LICENSE](LICENSE).
