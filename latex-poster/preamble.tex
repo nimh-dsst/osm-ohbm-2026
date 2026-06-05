@@ -7,8 +7,25 @@
 \usepackage{enumitem}
 \setlist{leftmargin=*,nosep,noitemsep}
 \usepackage{anyfontsize}
-\usepackage[sfdefault]{roboto}
-\usepackage[T1]{fontenc}
+% Roboto via fontspec (tectonic/XeTeX): loads the OTF files from the tectonic
+% bundle by filename. Do NOT use [T1]{fontenc} here -- under XeTeX it forces a
+% serif Latin Modern fallback instead of Roboto.
+\usepackage{fontspec}
+\setmainfont{Roboto}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+]
+\setsansfont{Roboto}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+]
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage{tikz}
 \pagestyle{empty}
 \usepackage{siunitx}

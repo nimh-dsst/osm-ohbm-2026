@@ -51,32 +51,12 @@
         width={0.5\linewidth-2\Ppadding-\Poffset},
     ]{
         \begin{center}
-            \includegraphics[height=25cm]{figures/funders_open_data_2024_2025.png}
+            \includegraphics[height=33cm]{figures/funders_open_data_2024_2025.png}
             \captionof{figure}{Open data rates among major biomedical funders (2024--2025). Bars show the observed rate (solid) and the corrected estimate (lighter); error bars are 95\% Wilson CIs. Color encodes funded-article count (log scale). Dashed line: 16.6\% funded-article baseline.}
         \end{center}
         \smallskip
 
         Rates varied substantially across the 816 funders analyzed. Funders in data-intensive fields and with strong cultures of openness (e.g.\ EMBL, SciLifeLab, the Francis Crick Institute) reached two to three times the funded-article baseline, while the largest funders sat closer to it.
-    }
-
-    \posterbox[
-        title={Acknowledgements},
-        pos={ResultsFunders.south-|Start},
-        label={Acknowledgements},
-        color={COL7},
-        width={0.5\linewidth-2\Ppadding-\Poffset},
-    ]{
-        We thank John Lee, Travis Riddle, David Siedband, Jason Priem, Heather Piwowar, Kendra Oudyk, Francisco Pereira, and Juan Antonio Lossio-Ventura for contributions to earlier versions of this work. This work used the computational resources of the NIH HPC Biowulf cluster (\texttt{hpc.nih.gov}).
-    }
-
-    \posterbox[
-        title={Use of Generative AI},
-        pos={Acknowledgements.south-|Start},
-        label={GenAI},
-        color={COL2},
-        width={0.5\linewidth-2\Ppadding-\Poffset},
-    ]{
-        The authors used generative AI tools --- Anthropic's Claude (claude.ai and Claude Code), OpenAI models, and the Cursor code editor --- as drafting, editing, and coding assistants. All numerical results were verified against the underlying analysis outputs. Generative AI was not used to generate, analyze, or interpret the underlying data.
     }
 
     % ===================== RIGHT COLUMN =====================
@@ -103,7 +83,7 @@
         width={0.5\linewidth-2\Ppadding-\Poffset},
     ]{
         \begin{center}
-            \includegraphics[height=25cm]{figures/journals_open_data_2024_2025.png}
+            \includegraphics[height=33cm]{figures/journals_open_data_2024_2025.png}
             \captionof{figure}{Open data rates among top biomedical journals (2024--2025). Solid bars: observed rate; lighter bars: corrected estimate from head-to-head PDF vs.\ XML comparison; whiskers are 95\% Wilson CIs. Color encodes article count (log scale). Dashed line: 8.7\% overall baseline.}
         \end{center}
         \smallskip
@@ -125,27 +105,48 @@
     \end{itemize}
     }
 
+    % ===================== BOTTOM STRIP (full width) =====================
+    % Anchored below the (taller) left figure column so it clears both columns.
     \posterbox[
         title={References},
-        pos={Discussion.south-|Intro.east},
+        pos={ResultsFunders.south-|Start},
         label={References},
         color={COL3},
-        width={0.5\linewidth-2\Ppadding-\Poffset},
-    ]{\AtNextBibliography{\fontsize{25pt}{30pt}\selectfont}\printbibliography[heading=none]}
+        width={0.25\linewidth-2\Ppadding-\Poffset},
+    ]{\AtNextBibliography{\fontsize{20pt}{24pt}\selectfont}\printbibliography[heading=none]}
+
+    \posterbox[
+        title={Acknowledgments},
+        pos={References.east|-ResultsFunders.south},
+        label={Acknowledgements},
+        color={COL7},
+        width={0.25\linewidth-2\Ppadding-\Poffset},
+    ]{
+        We thank John Lee, Travis Riddle, David Siedband, Jason Priem, Heather Piwowar, Kendra Oudyk, Francisco Pereira, and Juan Antonio Lossio-Ventura for contributions to earlier versions of this work. This work used the NIH HPC Biowulf cluster (\texttt{hpc.nih.gov}).
+    }
+
+    \posterbox[
+        title={Generative AI},
+        pos={Acknowledgements.east|-ResultsFunders.south},
+        label={GenAI},
+        color={COL2},
+        width={0.25\linewidth-2\Ppadding-\Poffset},
+    ]{
+        The authors used generative AI tools --- Anthropic's Claude (claude.ai and Claude Code), OpenAI models, and the Cursor code editor --- as drafting, editing, and coding assistants. All numerical results were verified against the underlying analysis outputs; AI was not used to generate, analyze, or interpret the underlying data.
+    }
 
     \posterbox[
         title={Code \& Data},
-        pos={References.south-|Intro.east},
+        pos={GenAI.east|-ResultsFunders.south},
         label={CodeData},
         color={COL1},
-        width={0.5\linewidth-2\Ppadding-\Poffset},
+        width={0.25\linewidth-2\Ppadding-\Poffset},
     ]{
-        \begin{minipage}[c]{0.32\linewidth}\centering
+        \begin{center}
             \qrcode[height=6cm]{https://github.com/nimh-dsst/osm-ohbm-2026}
-        \end{minipage}\hfill
-        \begin{minipage}[c]{0.62\linewidth}\raggedright
-            \textbf{Poster source \& analysis code} (placeholder --- update with Zenodo DOI). Explore all results interactively at \texttt{opensciencemetrics.org}.
-        \end{minipage}
+        \end{center}
+        \smallskip
+        \textbf{Poster source \& code} (placeholder --- update with Zenodo DOI). Explore results at \texttt{opensciencemetrics.org}.
     }
 
 \end{poster}
