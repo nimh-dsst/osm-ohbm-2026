@@ -44,16 +44,44 @@
     }
 
     \posterbox[
-        title={References},
+        title={Results: Funders},
         pos={Methods.south-|Start},
-        label={References},
-        color={COL3},
+        label={ResultsFunders},
+        color={COL5},
         width={0.5\linewidth-2\Ppadding-\Poffset},
-    ]{\AtNextBibliography{\fontsize{24pt}{29pt}\selectfont}\printbibliography[heading=none]}
+    ]{
+        \begin{center}
+            \includegraphics[height=25cm]{figures/funders_open_data_2024_2025.png}
+            \captionof{figure}{Open data rates among major biomedical funders (2024--2025). Bars show the observed rate (solid) and the corrected estimate (lighter); error bars are 95\% Wilson CIs. Color encodes funded-article count (log scale). Dashed line: 16.6\% funded-article baseline.}
+        \end{center}
+        \smallskip
+
+        Rates varied substantially across the 816 funders analyzed. Funders in data-intensive fields and with strong cultures of openness (e.g.\ EMBL, SciLifeLab, the Francis Crick Institute) reached two to three times the funded-article baseline, while the largest funders sat closer to it.
+    }
+
+    \posterbox[
+        title={Acknowledgements},
+        pos={ResultsFunders.south-|Start},
+        label={Acknowledgements},
+        color={COL7},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{
+        We thank John Lee, Travis Riddle, David Siedband, Jason Priem, Heather Piwowar, Kendra Oudyk, Francisco Pereira, and Juan Antonio Lossio-Ventura for contributions to earlier versions of this work. This work used the computational resources of the NIH HPC Biowulf cluster (\texttt{hpc.nih.gov}).
+    }
+
+    \posterbox[
+        title={Use of Generative AI},
+        pos={Acknowledgements.south-|Start},
+        label={GenAI},
+        color={COL2},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{
+        The authors used generative AI tools --- Anthropic's Claude (claude.ai and Claude Code), OpenAI models, and the Cursor code editor --- as drafting, editing, and coding assistants. All numerical results were verified against the underlying analysis outputs. Generative AI was not used to generate, analyze, or interpret the underlying data.
+    }
 
     % ===================== RIGHT COLUMN =====================
     \posterbox[
-        title={Key Findings},
+        title={Takeaways},
         pos={Intro.east|-Start},
         label={Takeaways},
         color={COL4},
@@ -68,33 +96,56 @@
     }
 
     \posterbox[
-        title={Results},
+        title={Results: Journals},
         pos={Takeaways.south-|Intro.east},
-        label={Results},
+        label={ResultsJournals},
         color={COL5},
         width={0.5\linewidth-2\Ppadding-\Poffset},
     ]{
         \begin{center}
-            \includegraphics[width=\linewidth]{figures/funders_open_data_2024_2025.png}
-            \captionof{figure}{Open data rates among major biomedical funders (2024--2025 research articles). Bars show the observed rate (solid) and the corrected estimate (lighter shade) after journal-level PDF vs.\ XML correction; error bars are 95\% Wilson confidence intervals. Bar color encodes funded-article count on a log scale (yellow = fewer, red = more). Dashed line marks the 16.6\% funded-article baseline.}
+            \includegraphics[height=25cm]{figures/journals_open_data_2024_2025.png}
+            \captionof{figure}{Open data rates among top biomedical journals (2024--2025). Solid bars: observed rate; lighter bars: corrected estimate from head-to-head PDF vs.\ XML comparison; whiskers are 95\% Wilson CIs. Color encodes article count (log scale). Dashed line: 8.7\% overall baseline.}
         \end{center}
-        \medskip
+        \smallskip
 
-        Open data rates varied substantially across the 816 funders analyzed. Funders in data-intensive fields and those with strong cultures of openness (e.g.\ EMBL, SciLifeLab, the Francis Crick Institute) reached rates two to three times the funded-article baseline, while the largest funders sat closer to the baseline.
+        Journal-level variation was even greater than across funders, spanning below 5\% to above 90\% estimated. Genomics and structural-biology titles led, alongside a distinct cluster of psychology journals reflecting post-replication-crisis norms.
     }
 
     \posterbox[
         title={Discussion},
-        pos={Results.south-|Intro.east},
+        pos={ResultsJournals.south-|Intro.east},
         label={Discussion},
         color={COL6},
         width={0.5\linewidth-2\Ppadding-\Poffset},
     ]{\begin{itemize}
         \item Variation clusters by \textbf{disciplinary norms} (genomics and psychology journals lead) and by funder/journal policy \textbf{stringency and enforcement} --- not the mere existence of a mandate.
-        \item Detecting a \emph{statement} is not the same as verifying \emph{accessible} data; reported rates are upper bounds on genuine availability. External validation also suggests current rates are conservative~\cite{Deeb2025-iw}.
+        \item Detecting a \emph{statement} is not the same as verifying \emph{accessible} data; reported rates are upper bounds. External validation suggests current rates are conservative~\cite{Deeb2025-iw}.
         \item Because funders and journals are not randomly assigned to articles, differences reflect a confounded mix of policy, discipline, infrastructure, and self-selection.
         \item \textbf{Future work:} expand PDF coverage and extend the window to enable longitudinal analysis of policy changes (e.g.\ the 2023 NIH Data Management \& Sharing Policy).
     \end{itemize}
+    }
+
+    \posterbox[
+        title={References},
+        pos={Discussion.south-|Intro.east},
+        label={References},
+        color={COL3},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{\AtNextBibliography{\fontsize{25pt}{30pt}\selectfont}\printbibliography[heading=none]}
+
+    \posterbox[
+        title={Code \& Data},
+        pos={References.south-|Intro.east},
+        label={CodeData},
+        color={COL1},
+        width={0.5\linewidth-2\Ppadding-\Poffset},
+    ]{
+        \begin{minipage}[c]{0.32\linewidth}\centering
+            \qrcode[height=6cm]{https://github.com/nimh-dsst/osm-ohbm-2026}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.62\linewidth}\raggedright
+            \textbf{Poster source \& analysis code} (placeholder --- update with Zenodo DOI). Explore all results interactively at \texttt{opensciencemetrics.org}.
+        \end{minipage}
     }
 
 \end{poster}

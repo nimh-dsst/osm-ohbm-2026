@@ -27,7 +27,7 @@
         group-digits=integer,
     }
 \usepackage{caption}
-\DeclareCaptionFormat{paper}{\fontsize{22pt}{27pt}\selectfont#1#2#3}
+\DeclareCaptionFormat{paper}{\fontsize{20pt}{25pt}\selectfont#1#2#3}
 \captionsetup{format=paper}
 \usepackage{xurl}
 \usepackage{hyperref}
@@ -67,9 +67,9 @@
         \node[anchor=north west] (LOGO) at ([shift={(2cm,-3cm)}]current page.north west) {\includegraphics[width=12cm]{figures/NIH.png}};
         \node[anchor=north east] (LOGOR) at ([shift={(-2cm,-3cm)}]current page.north east) {\includegraphics[width=12cm]{figures/DSST.png}};
         %
-        \node[anchor=center,font=\fontsize{72pt}{84pt}\bfseries\color{COLtitle}\selectfont,text width=0.6\paperwidth,align=flush center] (TITLE) at (current page.north|-LOGO.center) {\dbtitle};
-        \node[anchor=north,font=\fontsize{48pt}{58pt}\mdseries\color{black!50}\selectfont,text width=0.85\paperwidth,align=flush center] (AUTH) at ([yshift=-1cm]TITLE.south) {\dbauthors};
-        \node[anchor=north,font=\fontsize{30pt}{40pt}\mdseries\color{black!50}\selectfont,text width=0.85\paperwidth,align=flush center] (AFFI) at ([yshift=-1cm]AUTH.south) {\dbaffiliations};
+        \node[anchor=center,font=\fontsize{75pt}{85pt}\bfseries\color{COLtitle}\selectfont,text width=0.5\paperwidth,align=flush center] (TITLE) at (current page.north|-LOGO.center) {\dbtitle};
+        \node[anchor=north,font=\fontsize{50pt}{60pt}\mdseries\color{black!50}\selectfont,text width=0.75\paperwidth,align=flush center] (AUTH) at ([yshift=-1cm]TITLE.south) {\dbauthors};
+        \node[anchor=north,font=\fontsize{30pt}{40pt}\mdseries\color{black!50}\selectfont,text width=0.75\paperwidth,align=flush center] (AFFI) at ([yshift=-1cm]AUTH.south) {\dbaffiliations};
         % Rule
             \draw[COLtitle,line width=3pt] ([yshift=-2cm]current page.west|-AFFI.south) coordinate (Start) -- ([yshift=-2cm]current page.east|-AFFI.south);
         % Foot
@@ -106,7 +106,7 @@
     \csdef{Pcolor}{}
     \csdef{Pwidth}{}
     \setkeys{Pbox}{#1}
-    \node[anchor=north west,text width=\Pwidth,inner sep=\Ppadding,font=\fontsize{27pt}{33pt}\selectfont,align=flush left,draw=\Pcolor,line width=4pt,rounded corners=3pt] (\Plabel) at ([shift={(\Poffset,-2\Poffset)}]\Ppos) {\strut\\[-15pt]#2};
+    \node[anchor=north west,text width=\Pwidth,inner sep=\Ppadding,font=\fontsize{25pt}{30pt}\selectfont,align=flush left,draw=\Pcolor,line width=4pt,rounded corners=3pt] (\Plabel) at ([shift={(\Poffset,-2\Poffset)}]\Ppos) {\strut\\[-15pt]#2};
     \node[anchor=west,text=\Pcolor,fill=white,inner xsep=\Ptpadding,font=\fontsize{50pt}{50pt}\bfseries\selectfont] at ([xshift=\Ppadding-\Ptpadding]\Plabel.north west) {\MakeUppercase{\Ptitle}};
 }
 
