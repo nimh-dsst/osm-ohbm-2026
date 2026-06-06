@@ -1,0 +1,134 @@
+# OHBM 2026 Poster - Hand-off to next agent
+
+Date: 2026-06-06. You are picking up an A0 portrait LaTeX poster that is
+**functional and complete in content**, but needs a **design/layout pass** and,
+most importantly, **two regenerated figures** that fit the poster format with
+readable labels. You are encouraged to approach the layout and visual design
+with a fresh perspective - the current layout is a reasonable starting point,
+not a constraint.
+
+Read `CLAUDE.md` first for build commands, the Roboto/tectonic font gotcha, and
+repo structure. This document covers current state and what to do next.
+
+## How to run / where you are
+
+- You are running locally from `~/proj/osm/osm-ohbm-2026`.
+- You have access to these siblings (use freely):
+  `~/proj/osm/{docs,osm-preprint-2026,osm-pipeline,open-science-metrics,osm-2025-12-poster-incf,osm-icssi-2026,datalad-osm}`
+- Build: `make compile` -> `latex-poster/poster.pdf`. Inspect by rendering with
+  `gs` (see CLAUDE.md). Verify fonts with `pdffonts` after preamble edits.
+
+## Current state (what works)
+
+- Compiles cleanly with tectonic; Roboto is correctly embedded (matches the INCF
+  poster style). Title/authors from the ICSSI abstract.
+- Content is solid and uses the broad biomedical framing from the preprint:
+  Introduction, Methods, Takeaways, Results: Funders (figure), Results: Journals
+  (figure), Discussion, References, Acknowledgments, Generative AI, Code & Data
+  (QR placeholder).
+- Layout: two figure-dominated columns on top + a full-width bottom strip of
+  four small boxes. Header: NIH logo (L), DSST logo (R), centered title. Footer:
+  NIH/DSST logos, funding disclaimer, dashboard QR.
+- Latest commit on `main` is the font/figure/layout fix
+  ("Fix Roboto font under tectonic; enlarge figures; restructure layout").
+
+## Known weaknesses to address
+
+1. **Figures (primary task).** Both figures are reused as-is from the preprint
+   (`latex/figures/funders_open_data_2024_2025.png`,
+   `journals_open_data_2024_2025.png`). They are tall-and-narrow (~2000x2450 and
+   ~2900x3674 px), so in the poster they are height-capped (33 cm) and leave
+   noticeable left/right whitespace, and the per-row labels/value text are small
+   and hard to read at poster distance. They should be **regenerated for the
+   poster format**.
+2. **Overall design.** Free to rethink the grid, figure placement, balance, and
+   whether both figures stay full-detail or are trimmed to top-N for legibility.
+3. **QR placeholder.** The "Code & Data" box QR currently encodes the repo URL
+   and is labeled a placeholder - replace with the real Zenodo DOI when minted.
+
+## PRIMARY TASK: regenerate the two figures from data
+
+Goal: figures sized/shaped for an A0 portrait poster column, with **large,
+legible labels and value annotations**, and an aspect ratio that fills the
+column width without excessive vertical height.
+
+### Easiest path - plot directly from the summary CSVs (no DuckDB needed)
+
+All the data is already computed in:
+
+- `../osm-preprint-2026/results/funders_summary_2024_2025.csv`
+- `../osm-preprint-2026/results/journals_summary_2024_2025.csv`
+
+Columns (both): `funder_name`/`journal_name`, `country` (funders),
+`total_articles`, `open_data_articles`, `open_data_pct`, `corrected_pct`,
+`ci_lo_pct`, `ci_hi_pct`, `aggregated_works_count`, `pdf_covered`, `xml_only`, ...
+
+The current charts draw, per entity: a light bar = `corrected_pct` (estimated),
+a solid bar = `open_data_pct` (observed), error whiskers from `ci_lo_pct` to
+`ci_hi_pct`, bar color = `total_articles` on a log scale (YlOrRd), and a dashed
+baseline line (funders 16.6%, journals 8.7%).
+
+Recommendation: write a small standalone `scripts/make_poster_figures.py` in
+THIS repo that reads those CSVs and emits poster-tuned PNGs straight into
+`latex-poster/figures/`. Design knobs to consider (your call):
+- Aspect ratio closer to the column (wider, less tall); pick a top-N (e.g. top
+  15-20) so rows are tall and labels are big.
+- Large font sizes (label/tick/annotation), thicker bars, high DPI (>=300).
+- Keep the observed/estimated dual-bar + CI whiskers + log-color encoding so the
+  captions in `poster.tex` stay accurate (or update the captions if you change
+  the encoding).
+- Match the green/Roboto aesthetic if practical (e.g. Roboto via matplotlib, or
+  at least a clean sans-serif).
+
+### Reference implementation to mine
+
+The preprint's generators show exactly how the existing charts are built:
+- `../osm-preprint-2026/scripts/table_funders.py` -> `generate_funder_bar_chart`
+  (around line 688; note `figsize=(10, 0.45*n+2.0)`, fontsize 7-8).
+- `../osm-preprint-2026/scripts/table_journals.py` -> `generate_journal_bar_chart`
+  (around line 51).
+Copy the plotting logic and restyle for the poster rather than reusing the
+preprint's print-sized output.
+
+### If you instead want to re-run the full pipeline (usually unnecessary)
+
+`../osm-preprint-2026/Makefile` targets `funder-table-2024` / `journal-table-2024`
+regenerate everything from a DuckDB registry. The loader
+(`scripts/utils/data_loader.py::_find_duckdb_default`) looks for
+`OSM_DUCKDB_PATH`, then `../datalad-osm/duckdbs/pmid_registry.duckdb`. Note the
+`datalad-osm/duckdbs/*.duckdb` files are **git-annex symlinks** (e.g.
+`oddpub_v7_registry.duckdb`) - you may need `datalad get` to materialize content,
+and to set `OSM_DUCKDB_PATH` to the right registry. Prefer the CSV path above
+unless you specifically need to change the underlying numbers.
+
+## After regenerating
+
+1. Drop the new PNGs into `latex-poster/figures/`, update `\includegraphics`
+   sizing in `poster.tex` (currently `height=33cm`; with a wider aspect you'll
+   likely switch to `width=\linewidth`), and re-tune the layout/box balance.
+2. `make compile`, render with `gs`, and visually check: portrait A0, no
+   overflow, legible labels, balanced columns, fonts still Roboto (`pdffonts`).
+3. Commit (include `poster.pdf`) and, if asked, push to `origin main`.
+
+## Numbers you can rely on (from the preprint abstract/article)
+
+- Corpus: 784,262 OA PMC articles, Jan 2024 - Jun 2025; 256,660 PDF (32.7%),
+  527,602 XML-only (67.3%). Overall open data 8.7%; funded 16.6%.
+- PDF detection finds ~52% more data statements than XML. Corrected journal
+  estimates up to 92.9% (Nature Genetics). Top funders ~20%+ observed (ANR, NSF,
+  Wellcome, SNSF, DFG; NIH largest at 20.5%).
+
+## Title / authors (already in poster.tex; keep unless told otherwise)
+
+"Who funds Open Science? Tracking data sharing in publications across major
+funders." Authors: Josh Lawrimore^1, Christoph Li^2, Dustin Moraczewski^2,
+Adam Thomas^2 (^1 FNLCR CMRP Directorate; ^2 NIMH Data Science & Sharing Team).
+
+## Session log (for context, not action)
+
+- Repo scaffolded from the INCF template; meta-repo README updated with an
+  `osm-ohbm-2026` row.
+- Fixed the serif fallback by switching to fontspec-loaded Roboto under tectonic.
+- Enlarged figures (25->33 cm) and moved aux boxes to a full-width bottom strip.
+- Preprint repo (`osm-preprint-2026`, branch `claude/keen-babbage-7pXdk`) is
+  synced with GitHub (was already pushed; fast-forwarded locally).
