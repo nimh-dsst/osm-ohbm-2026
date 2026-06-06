@@ -70,12 +70,13 @@ Third round of edits:
   preprint for the full 816-funder ranking.
 - The **funders figure text** explicitly acknowledges the excluded
   smaller/regional funders (NSF Sri Lanka 27.7%; EMBL/SciLifeLab 45--53%).
-- **QR codes** now have clickable plaintext under each label:
-  `nimh-dsst/osm-ohbm-2026` (Code & data) and `opensciencemetrics.org`
-  (Dashboard). `\hypersetup{hidelinks}` makes all links render as plain
-  (boxless) clickable text. **Note:** the "Code & data" QR + plaintext are
-  still the GitHub repo, the Zenodo placeholder --- swap both for the DOI when
-  minted.
+- **QR codes**: each has its descriptive word on the line *above* and a
+  clickable link on the line *below*, both in the green title font.
+  `\hypersetup{hidelinks}` makes all links render as plain (boxless) clickable
+  text. The Dashboard link is `opensciencemetrics.org`. **The "Code & data"
+  link is an obvious placeholder, `10.Zenodo.XXXX`** (clicks through to the repo
+  for now) --- mint the Zenodo DOI and replace this string in `preamble.tex`,
+  and update `\QRcodeB{}` in `poster.tex` so the QR encodes the DOI too.
 
 ## How to run / where you are
 
