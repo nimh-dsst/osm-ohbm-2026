@@ -37,6 +37,7 @@
         \item Full text from \num{256660} PDFs (32.7\%) via \textbf{MinerU}~\cite{Wang2024mineru}; remaining \num{527602} (67.3\%) from PMC XML.
         \item Open data \& open code statements detected with \textbf{oddpub v7.2.3}~\cite{Riedel2020} via curated pattern matching.
         \item Funder, journal, and institution metadata from \textbf{OpenAlex}~\cite{Priem2022}; 816 funders normalized (e.g.\ NIH institutes aggregated to parent).
+        \item \textbf{Major-funder filter (figure).} To compare peer agencies, the funders figure is restricted to funders with $\geq$\num{100000} total works indexed in OpenAlex \emph{and} above a Weibull-derived size threshold ($\geq$\num{2586} funded articles); the full ranking of all 816 funders is reported in the preprint.
         \item Journal-level \textbf{correction factors} from head-to-head PDF vs.\ XML comparison applied to XML-only articles; 95\% Wilson score confidence intervals.
         \item Cross-sectional, descriptive design: reported differences are \emph{associations}, not causal policy effects.
         \item Recent mandates for data availability statements can lower the sensitivity of detection tools~\cite{Iarkaeva2024-wo}.
@@ -56,7 +57,10 @@
         \end{center}
         \smallskip
 
-        \textbf{The 18 funders with the most funded articles}, ranked by open-data rate. Solid bars: observed rate (PDF + XML); lighter bars: corrected estimate adjusting for XML undercount; whiskers: 95\% Wilson CIs; dashed line: 16.6\% funded-article baseline. Observed rates ranged from ${\sim}$10\% to nearly 30\%: national agencies with strong open-science cultures (US and Swiss science foundations, Wellcome, DFG) reached \textbf{1.5--2$\times$} the baseline, while the highest-volume funders (NSFC China, NIH) sat closer to it. Across all 816 funders, smaller data-intensive ones (e.g.\ EMBL, SciLifeLab) reached even higher rates.
+        \textbf{Major biomedical funders}, ranked by open-data rate (see \emph{Methods} for the size filter). Solid bars: observed rate (PDF + XML); lighter bars: corrected estimate adjusting for XML undercount; whiskers: 95\% Wilson CIs; dashed line: 16.6\% funded-article baseline. Observed rates ranged from ${\sim}$10\% to ${\sim}$26\%: agencies with strong open-science cultures (ANR, the US and Swiss science foundations, Wellcome, DFG) reached up to ${\sim}$\textbf{1.6$\times$} the baseline, while the highest-volume funders (NSFC China, NIH) sat closer to it.
+        \smallskip
+
+        Smaller and regional funders are excluded here, but several would rank at the very top --- e.g.\ the \textbf{National Science Foundation of Sri Lanka} (27.7\%) and data-intensive research centers such as EMBL and SciLifeLab (45--53\%). The preprint ranks all 816 funders in full.
     }
 
     % ===================== RIGHT COLUMN =====================

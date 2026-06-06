@@ -12,8 +12,13 @@ Design (poster-tuned, distinct from the print-sized preprint charts):
   - Single forest-green accent (matches the poster), no colorbar -- legible at
     poster distance.
   - Large Roboto fonts (bundled TTFs) to match the poster typography.
-  - Funders: top-N by funded-article volume (recognisable major funders),
-    displayed ranked by observed open-data rate.
+  - Funders: MAJOR funders only -- those with >= MIN_WORKS total works indexed
+    in OpenAlex AND above a Weibull-derived funded-article size threshold --
+    so peer agencies (NIH, NSF, UKRI, ...) are compared head-to-head. This
+    mirrors the preprint's Figure 1 filter (--min-works-figure 100000,
+    --figure-survival 0.03) and excludes smaller / regional funders (e.g. the
+    National Science Foundation of Sri Lanka) from the headline ranking.
+    Displayed ranked by observed open-data rate.
   - Journals: top-N journals by observed open-data rate (the leaders),
     among journals with a minimum article count.
 
@@ -35,6 +40,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.patches import Patch
+import numpy as np
 import pandas as pd
 
 # --------------------------------------------------------------------------- #
@@ -59,11 +65,34 @@ GREEN_LIGHT = "#a8d08d"    # estimated (corrected) bar
 INK = "#222222"            # text / axes
 GREY = "#9aa0a6"           # baseline line / muted
 
-N_FUNDERS = 18
 N_JOURNALS = 18
 FUNDER_BASELINE = 16.6     # funded-article open-data baseline (%)
 JOURNAL_BASELINE = 8.7     # overall open-data baseline (%)
 MIN_JOURNAL_ARTICLES = 150
+
+# "Major funder" filter for the headline funders figure (mirrors the preprint
+# Figure 1: --min-works-figure 100000 --figure-survival 0.03). A funder must
+# have at least MIN_WORKS total works indexed in OpenAlex (overall size) AND
+# be above the Weibull FIG_SURVIVAL article-count threshold.
+MIN_WORKS = 100_000
+FIG_SURVIVAL = 0.03
+FIT_MIN_ARTICLES = 100     # min articles for the Weibull fit (matches preprint)
+FALLBACK_ART_THRESHOLD = 2586  # preprint's Weibull-3% threshold for this dataset
+
+
+def _major_funder_filter(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Restrict to major funders, matching the preprint's Figure 1 logic."""
+    counts = df["total_articles"].to_numpy()
+    counts = counts[counts >= FIT_MIN_ARTICLES]
+    try:
+        from scipy.stats import weibull_min
+        shape, loc, scale = weibull_min.fit(np.log(counts))
+        art_thr = int(np.exp(weibull_min.isf(FIG_SURVIVAL, shape, loc=loc, scale=scale)))
+    except Exception:
+        art_thr = FALLBACK_ART_THRESHOLD
+    sub = df[(df["aggregated_works_count"] >= MIN_WORKS)
+             & (df["total_articles"] >= art_thr)]
+    return sub.copy(), art_thr
 
 
 def _register_roboto() -> str:
@@ -97,6 +126,11 @@ def _apply_rc(family: str) -> None:
 
 # Compact display names for long funder titles.
 FUNDER_SHORT = {
+    "Agence Nationale de la Recherche": "Agence Nationale de la Recherche",
+    "Bundesministerium fur Bildung und Forschung": "Fed. Min. of Education & Research",
+    "Natural Sciences and Engineering Research Council of Canada": "Natural Sci. & Eng. Research Council",
+    "European Regional Development Fund": "European Regional Development Fund",
+    "Canadian Institutes of Health Research": "Canadian Inst. of Health Research",
     "National Natural Science Foundation of China": "Natl. Natural Science Foundation",
     "National Institutes of Health": "National Institutes of Health (NIH)",
     "UK Research and Innovation": "UK Research and Innovation",
@@ -197,8 +231,10 @@ def _draw(
 
 def make_funders() -> None:
     df = pd.read_csv(FUNDERS_CSV)
-    top = df.sort_values("total_articles", ascending=False).head(N_FUNDERS).copy()
+    top, art_thr = _major_funder_filter(df)
     top = top.sort_values("open_data_pct", ascending=False).reset_index(drop=True)
+    print(f"  major funders: {len(top)} "
+          f"(works>={MIN_WORKS:,} and articles>={art_thr})")
     country_fix = {"LK": "Sri Lanka", "USA": "USA", "UK": "UK", "EU": "EU"}
     labels = [
         f"{FUNDER_SHORT.get(r.funder_name, r.funder_name)}"

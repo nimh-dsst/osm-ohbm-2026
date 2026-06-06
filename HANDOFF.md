@@ -53,6 +53,30 @@ Second round of edits, all in `preamble.tex` / `poster.tex`:
   the vertical space the removed footer freed; title width widened so it sets
   in three lines.
 
+## UPDATE 2026-06-06 (major-funder filter + QR plaintext)
+
+Third round of edits:
+- **Funders figure now shows MAJOR funders only** (23), matching the preprint's
+  Figure 1 filter: `aggregated_works_count >= 100,000` (funder's total OpenAlex
+  output) AND a Weibull-3% funded-article threshold (>=2,586 here). Implemented
+  in `scripts/make_poster_figures.py::_major_funder_filter` (uses scipy for the
+  Weibull fit, with a hard-coded fallback threshold). This is the same logic as
+  preprint `scripts/table_funders.py` (`--min-works-figure 100000
+  --figure-survival 0.03`). It drops smaller/regional funders such as the
+  National Science Foundation of Sri Lanka (only ~15.8k lifetime works) from the
+  headline ranking. The rationale: the project's goal is to get *peer* major
+  funders (NIH, NSF, UKRI...) competing on data sharing.
+- **Methods** has a transparent bullet describing the filter and pointing to the
+  preprint for the full 816-funder ranking.
+- The **funders figure text** explicitly acknowledges the excluded
+  smaller/regional funders (NSF Sri Lanka 27.7%; EMBL/SciLifeLab 45--53%).
+- **QR codes** now have clickable plaintext under each label:
+  `nimh-dsst/osm-ohbm-2026` (Code & data) and `opensciencemetrics.org`
+  (Dashboard). `\hypersetup{hidelinks}` makes all links render as plain
+  (boxless) clickable text. **Note:** the "Code & data" QR + plaintext are
+  still the GitHub repo, the Zenodo placeholder --- swap both for the DOI when
+  minted.
+
 ## How to run / where you are
 
 - You are running locally from `~/proj/osm/osm-ohbm-2026`.

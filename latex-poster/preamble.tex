@@ -48,6 +48,7 @@
 \captionsetup{format=paper}
 \usepackage{xurl}
 \usepackage{hyperref}
+\hypersetup{hidelinks} % clickable but rendered as plain text (no boxes/recolor)
 \urlstyle{same}
 % Title, authors, affiliations, QR
     \newcommand{\dbtitle}{}        \renewcommand{\title}[1]{\renewcommand{\dbtitle}{#1}}
@@ -84,9 +85,11 @@
         %
         % QR codes in the top corners (easy to photograph in a crowded hall)
         \node[anchor=north west] (QRL) at ([shift={(1.5cm,-1.5cm)}]current page.north west) {\qrcode[height=5.5cm]{\dbQRcodeB}};
-        \node[anchor=north,font=\fontsize{22pt}{24pt}\bfseries\color{COLtitle}\selectfont] (QRLt) at ([yshift=-0.15cm]QRL.south) {Code \& data};
+        \node[anchor=north,font=\fontsize{22pt}{24pt}\bfseries\color{COLtitle}\selectfont] (QRLt) at ([yshift=-0.1cm]QRL.south) {Code \& data};
+        \node[anchor=north,font=\fontsize{16pt}{18pt}\selectfont] (QRLu) at ([yshift=-0.05cm]QRLt.south) {\href{\dbQRcodeB}{nimh-dsst/osm-ohbm-2026}};
         \node[anchor=north east] (QRR) at ([shift={(-1.5cm,-1.5cm)}]current page.north east) {\qrcode[height=5.5cm]{\dbQRcode}};
-        \node[anchor=north,font=\fontsize{22pt}{24pt}\bfseries\color{COLtitle}\selectfont] (QRRt) at ([yshift=-0.15cm]QRR.south) {Dashboard};
+        \node[anchor=north,font=\fontsize{22pt}{24pt}\bfseries\color{COLtitle}\selectfont] (QRRt) at ([yshift=-0.1cm]QRR.south) {Dashboard};
+        \node[anchor=north,font=\fontsize{16pt}{18pt}\selectfont] (QRRu) at ([yshift=-0.05cm]QRRt.south) {\href{\dbQRcode}{opensciencemetrics.org}};
         % Institutional logos, inboard of the QR codes
         \node[anchor=north west] (LOGO) at ([shift={(1.5cm,0)}]QRL.north east) {\includegraphics[width=8.5cm]{figures/NIH.png}};
         \node[anchor=north east] (LOGOR) at ([shift={(-1.5cm,0)}]QRR.north west) {\includegraphics[width=8.5cm]{figures/DSST.png}};
