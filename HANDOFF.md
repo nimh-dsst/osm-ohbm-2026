@@ -1,14 +1,39 @@
 # OHBM 2026 Poster - Hand-off to next agent
 
 Date: 2026-06-06. You are picking up an A0 portrait LaTeX poster that is
-**functional and complete in content**, but needs a **design/layout pass** and,
-most importantly, **two regenerated figures** that fit the poster format with
-readable labels. You are encouraged to approach the layout and visual design
-with a fresh perspective - the current layout is a reasonable starting point,
-not a constraint.
+**functional, complete in content, and now has poster-tuned figures**.
 
 Read `CLAUDE.md` first for build commands, the Roboto/tectonic font gotcha, and
 repo structure. This document covers current state and what to do next.
+
+## UPDATE 2026-06-06 (figures regenerated)
+
+The **primary task is done**: both figures were regenerated from the summary
+CSVs by a new standalone script, `scripts/make_poster_figures.py`, which writes
+directly into `latex-poster/figures/`. To rebuild them:
+
+```bash
+~/proj/osm/venv/bin/python scripts/make_poster_figures.py   # or: uv run python ...
+make compile
+```
+
+Design of the new figures (replaces the reused preprint charts):
+- Wide aspect (~4450x3992 px) so `\includegraphics[width=\linewidth]` fills the
+  column with no side whitespace; ~32 cm tall in place.
+- Forest-green dual bars (observed solid + corrected-estimate light), 95% Wilson
+  CI whiskers, dashed baseline, "obs% (est. X%)" annotations, legend above.
+- **No YlOrRd colorbar** (dropped for legibility) - captions in `poster.tex`
+  were updated to match; the new selection is **funders = top 18 by funded-
+  article volume** (ranked by rate) and **journals = top 18 by open-data rate**
+  (>=150 articles). If you change `N_FUNDERS`/`N_JOURNALS` or the selection,
+  update the captions/prose in `poster.tex` too.
+- Roboto is rendered in matplotlib via TTFs bundled at `scripts/fonts/`
+  (the system has no Roboto; these were fetched from googlefonts/roboto-2).
+  Note Roboto's static TTF lacks the U+2192 arrow glyph - avoid it in labels.
+
+Remaining open items: the **QR placeholder** (item 3 below) and any further
+**layout polish** (item 2) - both optional. The layout is balanced and free of
+overflow as of this commit.
 
 ## How to run / where you are
 
@@ -34,13 +59,10 @@ repo structure. This document covers current state and what to do next.
 
 ## Known weaknesses to address
 
-1. **Figures (primary task).** Both figures are reused as-is from the preprint
-   (`latex/figures/funders_open_data_2024_2025.png`,
-   `journals_open_data_2024_2025.png`). They are tall-and-narrow (~2000x2450 and
-   ~2900x3674 px), so in the poster they are height-capped (33 cm) and leave
-   noticeable left/right whitespace, and the per-row labels/value text are small
-   and hard to read at poster distance. They should be **regenerated for the
-   poster format**.
+1. **Figures (primary task).** ~~Both figures are reused as-is from the
+   preprint...~~ **DONE** - regenerated poster-tuned via
+   `scripts/make_poster_figures.py` (see the UPDATE section above). The notes
+   below are retained for reference / if you want to re-tune them.
 2. **Overall design.** Free to rethink the grid, figure placement, balance, and
    whether both figures stay full-detail or are trimmed to top-N for legibility.
 3. **QR placeholder.** The "Code & Data" box QR currently encodes the repo URL
