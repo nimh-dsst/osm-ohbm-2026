@@ -54,6 +54,7 @@
     \newcommand{\dbauthors}{}      \newcommand{\authors}[1]{\renewcommand{\dbauthors}{#1}}
     \newcommand{\dbaffiliations}{} \newcommand{\affiliations}[1]{\renewcommand{\dbaffiliations}{#1}}
     \newcommand{\dbQRcode}{} \newcommand{\QRcode}[1]{\renewcommand{\dbQRcode}{#1}}
+    \newcommand{\dbQRcodeB}{} \newcommand{\QRcodeB}[1]{\renewcommand{\dbQRcodeB}{#1}}
 %
     \usepackage[table]{xcolor}
     \definecolor{lightblue}{RGB}{189,215,238}
@@ -81,26 +82,20 @@
 % Poster environment (header / footer / body scaffold)
     \NewDocumentEnvironment{poster}{ +b }{\begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt]
         %
-        \node[anchor=north west] (LOGO) at ([shift={(2cm,-3cm)}]current page.north west) {\includegraphics[width=12cm]{figures/NIH.png}};
-        \node[anchor=north east] (LOGOR) at ([shift={(-2cm,-3cm)}]current page.north east) {\includegraphics[width=12cm]{figures/DSST.png}};
+        % QR codes in the top corners (easy to photograph in a crowded hall)
+        \node[anchor=north west] (QRL) at ([shift={(1.5cm,-1.5cm)}]current page.north west) {\qrcode[height=5.5cm]{\dbQRcodeB}};
+        \node[anchor=north,font=\fontsize{22pt}{24pt}\bfseries\color{COLtitle}\selectfont] (QRLt) at ([yshift=-0.15cm]QRL.south) {Code \& data};
+        \node[anchor=north east] (QRR) at ([shift={(-1.5cm,-1.5cm)}]current page.north east) {\qrcode[height=5.5cm]{\dbQRcode}};
+        \node[anchor=north,font=\fontsize{22pt}{24pt}\bfseries\color{COLtitle}\selectfont] (QRRt) at ([yshift=-0.15cm]QRR.south) {Dashboard};
+        % Institutional logos, inboard of the QR codes
+        \node[anchor=north west] (LOGO) at ([shift={(1.5cm,0)}]QRL.north east) {\includegraphics[width=8.5cm]{figures/NIH.png}};
+        \node[anchor=north east] (LOGOR) at ([shift={(-1.5cm,0)}]QRR.north west) {\includegraphics[width=8.5cm]{figures/DSST.png}};
         %
-        \node[anchor=center,font=\fontsize{75pt}{85pt}\bfseries\color{COLtitle}\selectfont,text width=0.5\paperwidth,align=flush center] (TITLE) at (current page.north|-LOGO.center) {\dbtitle};
+        \node[anchor=center,font=\fontsize{75pt}{85pt}\bfseries\color{COLtitle}\selectfont,text width=0.56\paperwidth,align=flush center] (TITLE) at (current page.north|-LOGO.center) {\dbtitle};
         \node[anchor=north,font=\fontsize{50pt}{60pt}\mdseries\color{black!50}\selectfont,text width=0.75\paperwidth,align=flush center] (AUTH) at ([yshift=-1cm]TITLE.south) {\dbauthors};
         \node[anchor=north,font=\fontsize{30pt}{40pt}\mdseries\color{black!50}\selectfont,text width=0.75\paperwidth,align=flush center] (AFFI) at ([yshift=-1cm]AUTH.south) {\dbaffiliations};
         % Rule
-            \draw[COLtitle,line width=3pt] ([yshift=-2cm]current page.west|-AFFI.south) coordinate (Start) -- ([yshift=-2cm]current page.east|-AFFI.south);
-        % Foot
-            \node[anchor=south,font=\fontsize{20pt}{25pt}\mdseries\color{black}\selectfont,text width=0.66\paperwidth,align=flush left] (DISC) at ([yshift=1cm]current page.south) {This project was funded by the Intramural Research Program of the NIMH, grant number ZICMH002960. This project has been funded in whole or in part with federal funds from the National Cancer Institute, National Institutes of Health, under Contract No. 75N91019D00024. The content of this publication does not necessarily reflect the views or policies of the Department of Health and Human Services, nor does mention of trade names, commercial products, or organizations imply endorsement by the U.S. Government.};
-            \node[anchor=south] (DL1) at ([shift={(-5cm,1cm)}]DISC.north) {\includegraphics[height=3cm]{figures/NIH.png}};
-            \node[anchor=south] (DL2) at ([shift={(5cm,1cm)}]DISC.north) {\includegraphics[height=3cm]{figures/DSST.png}};
-        % Rule foot
-            \draw[COLtitle,line width=3pt] ([yshift=1cm]current page.west|-DL1.north) coordinate (FOOTL) -- (current page.east|-FOOTL);
-        % QR code
-            \path (current page.south west) -- (FOOTL)
-                coordinate[midway] (MidFoot)
-            ;
-            \node[left] (QRcode) at ([xshift=-2cm]MidFoot-|current page.east) {\qrcode[height=5cm]{\dbQRcode}};
-            \node[below] (QRcodetext) at ([yshift=-0.25cm]QRcode.south) {\resizebox{8cm}{!}{\dbQRcode}};
+            \draw[COLtitle,line width=3pt] ([yshift=-1.5cm]current page.west|-AFFI.south) coordinate (Start) -- ([yshift=-1.5cm]current page.east|-AFFI.south);
         % Body
         #1
     \end{tikzpicture}}{}

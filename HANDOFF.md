@@ -35,6 +35,24 @@ Remaining open items: the **QR placeholder** (item 3 below) and any further
 **layout polish** (item 2) - both optional. The layout is balanced and free of
 overflow as of this commit.
 
+## UPDATE 2026-06-06 (layout pass from author feedback)
+
+Second round of edits, all in `preamble.tex` / `poster.tex`:
+- **QR codes moved to the top corners** (header), smaller, with labels:
+  top-left "Code & data" (`\QRcodeB`, currently the repo URL --- **still the
+  Zenodo placeholder**, swap in the DOI when minted) and top-right "Dashboard"
+  (`\QRcode`). The institutional logos now sit inboard of the QRs; the old
+  bottom footer (QR + disclaimer + repeated logos) was removed.
+- **Figure caption + prose merged** into one body-font block under each figure
+  (no more separate small-font `\captionof`).
+- **Takeaways reordered**: tenfold-variation bullet first; the 8.7%/16.6%
+  bullet reworded to make clear it is overall-vs-funded (not temporal).
+- **Acknowledgments + Generative AI + Funding** merged into one small-font
+  (20/24) box; the required NIH/NCI funding disclaimer lives there now.
+- Figures regenerated slightly taller (`figsize` height 13.5 -> 15.5) to fill
+  the vertical space the removed footer freed; title width widened so it sets
+  in three lines.
+
 ## How to run / where you are
 
 - You are running locally from `~/proj/osm/osm-ohbm-2026`.

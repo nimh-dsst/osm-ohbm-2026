@@ -209,7 +209,7 @@ def make_funders() -> None:
     _draw(top, labels, FUNDER_BASELINE,
           "% of funded articles with an open-data statement",
           FIG_DIR / "funders_open_data_2024_2025.png",
-          figsize=(15.0, 13.5))
+          figsize=(15.0, 15.5))
 
 
 def make_journals() -> None:
@@ -221,7 +221,7 @@ def make_journals() -> None:
     _draw(top, labels, JOURNAL_BASELINE,
           "% of articles with an open-data statement",
           FIG_DIR / "journals_open_data_2024_2025.png",
-          figsize=(15.0, 13.5), xpad=1.16)
+          figsize=(15.0, 15.5), xpad=1.16)
 
 
 def main() -> None:
