@@ -70,6 +70,25 @@ Third round of edits:
   preprint for the full 816-funder ranking.
 - The **funders figure text** explicitly acknowledges the excluded
   smaller/regional funders (NSF Sri Lanka 27.7%; EMBL/SciLifeLab 45--53%).
+## UPDATE 2026-06-06 (spacing/font polish + a Roboto-Bold gotcha)
+
+- **QR layout/spacing**: QRs are now drawn `\qrcode[tight,...]` (the package
+  otherwise adds a 4-module quiet zone that left a big gap between each QR and
+  its label/link). The descriptive word sits directly above, the link directly
+  below, both in the green title font (link 16pt bold, label 22pt bold). The
+  Code & data link is the obvious placeholder `10.Zenodo.XXXX`.
+- **Funders caption**: merged into a single paragraph (no mid-caption break).
+- **GOTCHA -- Roboto-Bold inflates line leading.** A *long* `\textbf{...}` run
+  inside a flowing (multi-line) paragraph makes XeTeX insert ~13pt of extra
+  space *above* the line that holds it -- Roboto-Bold reports an inflated box
+  height under fontspec. `\lineskiplimit` does NOT suppress it. Workaround used
+  here: emphasise long phrases in body text with `\emph{...}` (italic), not
+  `\textbf{...}`. Short bold runs (a few words, numbers) are fine. If you add a
+  long bold phrase to a paragraph and see a stray gap above its line, switch it
+  to `\emph`.
+
+## UPDATE 2026-06-06 (earlier: QR plaintext)
+
 - **QR codes**: each has its descriptive word on the line *above* and a
   clickable link on the line *below*, both in the green title font.
   `\hypersetup{hidelinks}` makes all links render as plain (boxless) clickable
