@@ -1,8 +1,8 @@
 \documentclass{article}
 \input{preamble.tex}
 \title{Who funds Open Science? Tracking data sharing in publications across major funders}
-\authors{Josh Lawrimore\textsuperscript{1}, Christoph Li\textsuperscript{2}, Dustin Moraczewski\textsuperscript{2}, Adam Thomas\textsuperscript{2}}
-\affiliations{\textsuperscript{1}Clinical Monitoring Research Program Directorate, Frederick National Laboratory for Cancer Research. \textsuperscript{2}Data Science \& Sharing Team, National Institute of Mental Health.}
+\authors{Josh Lawrimore\textsuperscript{1}, Christoph Li\textsuperscript{2}, Dustin Moraczewski\textsuperscript{2}, Jean-Baptiste Poline\textsuperscript{3}, Adam Thomas\textsuperscript{2}}
+\affiliations{\textsuperscript{1}Clinical Monitoring Research Program Directorate, Frederick National Laboratory for Cancer Research. \textsuperscript{2}Data Science \& Sharing Team, National Institute of Mental Health. \textsuperscript{3}Department of Neurology and Neurosurgery, McGill University.}
 \QRcode{https://www.opensciencemetrics.org}                 % top-right: dashboard
 \QRcodeB{https://github.com/nimh-dsst/osm-ohbm-2026}        % top-left: code & data (update with Zenodo DOI)
 \addbibresource{references.bib}
@@ -112,23 +112,23 @@
         pos={ResultsFunders.south-|Start},
         label={References},
         color={COL3},
-        width={0.40\linewidth-2\Ppadding-\Poffset},
-    ]{\AtNextBibliography{\fontsize{20pt}{24pt}\selectfont}\printbibliography[heading=none]}
+        width={0.36\linewidth-2\Ppadding-\Poffset},
+    ]{\AtNextBibliography{\fontsize{16pt}{20pt}\selectfont}\printbibliography[heading=none]}
 
     \posterbox[
         title={Acknowledgments \& Funding},
         pos={References.east|-ResultsFunders.south},
         label={AckFunding},
         color={COL7},
-        width={0.58\linewidth-2\Ppadding-\Poffset},
-    ]{\fontsize{20pt}{24pt}\selectfont
-        We thank John Lee, Travis Riddle, David Siedband, Jason Priem, Heather Piwowar, Kendra Oudyk, Francisco Pereira, and Juan Antonio Lossio-Ventura for contributions to earlier versions of this work. This work used the NIH HPC Biowulf cluster (\texttt{hpc.nih.gov}).
+        width={0.62\linewidth-2\Ppadding-\Poffset},
+    ]{\fontsize{15pt}{18pt}\selectfont
+        We thank John Lee, Travis Riddle, David Siedband, Jason Priem, Heather Piwowar, Kendra Oudyk, Francisco Pereira, and Juan Antonio Lossio-Ventura for contributions to earlier versions of this work, and the Tanenbaum Open Science Institute (TOSI) for financial support of an earlier version of this work. This work used the NIH HPC Biowulf cluster (\texttt{hpc.nih.gov}).
         \smallskip
 
-        \textbf{Generative AI.} The authors used generative AI tools --- Anthropic's Claude (claude.ai and Claude Code), OpenAI models, and the Cursor code editor --- as drafting, editing, and coding assistants. All numerical results were verified against the underlying analysis outputs; AI was not used to generate, analyze, or interpret the underlying data.
+        \textbf{Generative AI.} The authors used generative AI tools (Anthropic's Claude, OpenAI models, the Cursor editor) as drafting, editing, and coding assistants. All numerical results were verified against the underlying analysis outputs; AI was not used to generate, analyze, or interpret the data.
         \smallskip
 
-        \textbf{Funding.} This project was funded by the Intramural Research Program of the NIMH, grant number ZICMH002960, and in whole or in part with federal funds from the National Cancer Institute, National Institutes of Health, under Contract No.\ 75N91019D00024. The content of this publication does not necessarily reflect the views or policies of the Department of Health and Human Services, nor does mention of trade names, commercial products, or organizations imply endorsement by the U.S.\ Government.
+        \textbf{Funding.} This research was supported in part by the Intramural Research Program of the National Institutes of Health (NIH). The contributions of the NIH author(s) were made as part of their official duties as NIH federal employees, are in compliance with agency policy requirements, and are considered Works of the United States Government. However, the findings and conclusions presented in this paper are those of the author(s) and do not necessarily reflect the views of the NIH or the U.S.\ Department of Health and Human Services (HHS). NIH support was provided under NIMH project ZICMH002960. This project was also funded in whole or in part with federal funds from the National Cancer Institute, NIH, under Contract No.\ 75N91019D00024; mention of trade names, commercial products, or organizations does not imply endorsement by the U.S.\ Government.
     }
 
 \end{poster}
