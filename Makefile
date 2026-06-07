@@ -7,7 +7,7 @@ OSM_VENV_BIN ?= $(HOME)/proj/osm/venv/bin
 export PATH := $(OSM_VENV_BIN):$(PATH)
 
 POSTER_DIR := latex-poster
-POSTER_SRC := poster.tex
+POSTER_SRC := osm-ohbm-2026-poster.tex
 
 all: compile
 
@@ -15,7 +15,7 @@ all: compile
 compile:
 	@echo "Compiling OHBM 2026 poster..."
 	cd $(POSTER_DIR) && tectonic -X compile $(POSTER_SRC)
-	@echo "Output: $(POSTER_DIR)/poster.pdf"
+	@echo "Output: $(POSTER_DIR)/osm-ohbm-2026-poster.pdf"
 
 # Remove LaTeX auxiliary files
 clean:
@@ -24,5 +24,5 @@ clean:
 
 help:
 	@echo "Targets:"
-	@echo "  compile  - build latex-poster/poster.pdf with tectonic"
+	@echo "  compile  - build latex-poster/osm-ohbm-2026-poster.pdf with tectonic"
 	@echo "  clean    - remove LaTeX auxiliary files"

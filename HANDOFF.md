@@ -22,11 +22,11 @@ Design of the new figures (replaces the reused preprint charts):
   column with no side whitespace; ~32 cm tall in place.
 - Forest-green dual bars (observed solid + corrected-estimate light), 95% Wilson
   CI whiskers, dashed baseline, "obs% (est. X%)" annotations, legend above.
-- **No YlOrRd colorbar** (dropped for legibility) - captions in `poster.tex`
+- **No YlOrRd colorbar** (dropped for legibility) - captions in `osm-ohbm-2026-poster.tex`
   were updated to match; the new selection is **funders = top 18 by funded-
   article volume** (ranked by rate) and **journals = top 18 by open-data rate**
   (>=150 articles). If you change `N_FUNDERS`/`N_JOURNALS` or the selection,
-  update the captions/prose in `poster.tex` too.
+  update the captions/prose in `osm-ohbm-2026-poster.tex` too.
 - Roboto is rendered in matplotlib via TTFs bundled at `scripts/fonts/`
   (the system has no Roboto; these were fetched from googlefonts/roboto-2).
   Note Roboto's static TTF lacks the U+2192 arrow glyph - avoid it in labels.
@@ -37,7 +37,7 @@ overflow as of this commit.
 
 ## UPDATE 2026-06-06 (layout pass from author feedback)
 
-Second round of edits, all in `preamble.tex` / `poster.tex`:
+Second round of edits, all in `preamble.tex` / `osm-ohbm-2026-poster.tex`:
 - **QR codes moved to the top corners** (header), smaller, with labels:
   top-left "Code & data" (`\QRcodeB`, currently the repo URL --- **still the
   Zenodo placeholder**, swap in the DOI when minted) and top-right "Dashboard"
@@ -114,14 +114,14 @@ Third round of edits:
   text. The Dashboard link is `opensciencemetrics.org`. **The "Code & data"
   link is an obvious placeholder, `10.Zenodo.XXXX`** (clicks through to the repo
   for now) --- mint the Zenodo DOI and replace this string in `preamble.tex`,
-  and update `\QRcodeB{}` in `poster.tex` so the QR encodes the DOI too.
+  and update `\QRcodeB{}` in `osm-ohbm-2026-poster.tex` so the QR encodes the DOI too.
 
 ## How to run / where you are
 
 - You are running locally from `~/proj/osm/osm-ohbm-2026`.
 - You have access to these siblings (use freely):
   `~/proj/osm/{docs,osm-preprint-2026,osm-pipeline,open-science-metrics,osm-2025-12-poster-incf,osm-icssi-2026,datalad-osm}`
-- Build: `make compile` -> `latex-poster/poster.pdf`. Inspect by rendering with
+- Build: `make compile` -> `latex-poster/osm-ohbm-2026-poster.pdf`. Inspect by rendering with
   `gs` (see CLAUDE.md). Verify fonts with `pdffonts` after preamble edits.
 
 ## Current state (what works)
@@ -178,7 +178,7 @@ THIS repo that reads those CSVs and emits poster-tuned PNGs straight into
   15-20) so rows are tall and labels are big.
 - Large font sizes (label/tick/annotation), thicker bars, high DPI (>=300).
 - Keep the observed/estimated dual-bar + CI whiskers + log-color encoding so the
-  captions in `poster.tex` stay accurate (or update the captions if you change
+  captions in `osm-ohbm-2026-poster.tex` stay accurate (or update the captions if you change
   the encoding).
 - Match the green/Roboto aesthetic if practical (e.g. Roboto via matplotlib, or
   at least a clean sans-serif).
@@ -207,11 +207,11 @@ unless you specifically need to change the underlying numbers.
 ## After regenerating
 
 1. Drop the new PNGs into `latex-poster/figures/`, update `\includegraphics`
-   sizing in `poster.tex` (currently `height=33cm`; with a wider aspect you'll
+   sizing in `osm-ohbm-2026-poster.tex` (currently `height=33cm`; with a wider aspect you'll
    likely switch to `width=\linewidth`), and re-tune the layout/box balance.
 2. `make compile`, render with `gs`, and visually check: portrait A0, no
    overflow, legible labels, balanced columns, fonts still Roboto (`pdffonts`).
-3. Commit (include `poster.pdf`) and, if asked, push to `origin main`.
+3. Commit (include `osm-ohbm-2026-poster.pdf`) and, if asked, push to `origin main`.
 
 ## Numbers you can rely on (from the preprint abstract/article)
 
@@ -221,7 +221,7 @@ unless you specifically need to change the underlying numbers.
   estimates up to 92.9% (Nature Genetics). Top funders ~20%+ observed (ANR, NSF,
   Wellcome, SNSF, DFG; NIH largest at 20.5%).
 
-## Title / authors (already in poster.tex; keep unless told otherwise)
+## Title / authors (already in osm-ohbm-2026-poster.tex; keep unless told otherwise)
 
 "Who funds Open Science? Tracking data sharing in publications across major
 funders." Authors: Josh Lawrimore^1, Christoph Li^2, Dustin Moraczewski^2,

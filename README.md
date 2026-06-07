@@ -22,11 +22,11 @@ https://www.opensciencemetrics.org
 ```
 osm-ohbm-2026/
 ├── latex-poster/
-│   ├── poster.tex        # Poster content (boxes, layout)
+│   ├── osm-ohbm-2026-poster.tex        # Poster content (boxes, layout)
 │   ├── preamble.tex      # A0 portrait setup, colors, fonts, macros
 │   ├── references.bib    # Cited references
 │   └── figures/          # Funder figure + institutional logos
-├── Makefile              # `make compile` -> latex-poster/poster.pdf
+├── Makefile              # `make compile` -> latex-poster/osm-ohbm-2026-poster.pdf
 ├── LICENSE               # CC0 1.0
 └── README.md
 ```
@@ -37,7 +37,7 @@ Requires `tectonic` (and `biber`), available in the shared OSM venv
 (`~/proj/osm/venv/bin/`):
 
 ```bash
-make compile          # builds latex-poster/poster.pdf
+make compile          # builds latex-poster/osm-ohbm-2026-poster.pdf
 make clean            # removes LaTeX auxiliary files
 ```
 

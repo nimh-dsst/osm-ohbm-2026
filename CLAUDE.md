@@ -17,7 +17,7 @@ GitHub: `nimh-dsst/osm-ohbm-2026` (private). Remote `origin`, branch `main`.
 ## Build
 
 ```bash
-make compile          # -> latex-poster/poster.pdf
+make compile          # -> latex-poster/osm-ohbm-2026-poster.pdf
 make clean
 ```
 
@@ -33,7 +33,7 @@ Use **Ghostscript** (`gs`), which is reliable and fast (~1s):
 
 ```bash
 gs -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r45 -dFirstPage=1 -dLastPage=1 \
-   -sOutputFile=/tmp/ohbm_poster.png latex-poster/poster.pdf
+   -sOutputFile=/tmp/ohbm_poster.png latex-poster/osm-ohbm-2026-poster.pdf
 ```
 
 Avoid `pdftoppm` here - it has intermittently hung the shell for this PDF.
@@ -49,14 +49,14 @@ works under **pdfLaTeX** but silently falls back to **serif Latin Modern** under
 Verify fonts are correct after any preamble change:
 
 ```bash
-pdffonts latex-poster/poster.pdf   # must list Roboto-Regular/Bold/Italic, NOT SFRM*/LM*
+pdffonts latex-poster/osm-ohbm-2026-poster.pdf   # must list Roboto-Regular/Bold/Italic, NOT SFRM*/LM*
 ```
 
 ## Structure
 
 ```
 latex-poster/
-  poster.tex      # content + box layout (custom posterbox macro)
+  osm-ohbm-2026-poster.tex      # content + box layout (custom posterbox macro)
   preamble.tex    # A0 portrait geometry, Roboto via fontspec, colors, macros
   references.bib  # cited refs (biblatex, science style)
   figures/        # funders/journals figures + NIH/DSST logos
@@ -98,6 +98,6 @@ the figure selection, then `make compile`.
 
 ## Conventions
 
-- Commit generated `poster.pdf` (small, aids review).
+- Commit generated `osm-ohbm-2026-poster.pdf` (small, aids review).
 - AI-assisted commits use `Co-Authored-By: Claude <noreply@anthropic.com>`.
 - Only push when asked.
