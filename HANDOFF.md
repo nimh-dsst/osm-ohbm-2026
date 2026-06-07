@@ -70,6 +70,25 @@ Third round of edits:
   preprint for the full 816-funder ranking.
 - The **funders figure text** explicitly acknowledges the excluded
   smaller/regional funders (NSF Sri Lanka 27.7%; EMBL/SciLifeLab 45--53%).
+## UPDATE 2026-06-07 (bottom-box layout + a last-paragraph leading gotcha)
+
+- **Bottom boxes harmonized to the 0.5 grid.** References and Acknowledgments &
+  Funding are now each `0.5\linewidth` (matching every other box). References
+  continues the left column under the funders figure; Acknowledgments & Funding
+  is anchored under **Discussion** (`pos={Discussion.south-|Intro.east}`) so it
+  fills the gap that used to sit between Discussion and the bottom strip.
+- The two results figures now have **independent heights** (funders 13.8,
+  journals 16.5 in `make_poster_figures.py`) so each column fills to the bottom:
+  the right column has less text above its figure, so the journals figure is
+  taller to compensate (their bottoms end up roughly level).
+- **GOTCHA -- last paragraph in a box takes the wrong leading.** The Funding
+  paragraph rendered double-spaced because the *last* paragraph in a tikz-node
+  box inherits the leading in effect when the group closes (the node's default
+  25/30pt), not the `\fontsize{15}{18}` set at the top of the box content. Fix:
+  end that paragraph with an explicit `\par` while the small font is still
+  active. If you add/return text to a small-font box and the final paragraph
+  looks double-spaced, make sure it ends with `\par`.
+
 ## UPDATE 2026-06-06 (spacing/font polish + a Roboto-Bold gotcha)
 
 - **QR layout/spacing**: QRs are now drawn `\qrcode[tight,...]` (the package
