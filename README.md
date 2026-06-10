@@ -7,14 +7,18 @@
 
 ## Overview
 
-This repository contains the LaTeX source for the OSM poster presented at OHBM
-2026: *Who funds Open Science? A dashboard to track data sharing in publications
-across major funders.* The poster summarizes a cross-sectional analysis of
-~784,000 open access biomedical research articles (Jan 2024 - Jun 2025),
-measuring open data sharing rates across major funders and journals using a
-PDF-first detection pipeline (MinerU + oddpub v7.2.3) with OpenAlex metadata.
+This repository contains the LaTeX source, figures, and figure-generation code
+for the OSM poster presented at OHBM 2026: *Who Funds Open Science? Tracking Data
+Sharing in Publications Across Major Funders.* The poster summarizes a
+cross-sectional analysis of ~784,000 open access biomedical research articles
+(Jan 2024 - Jun 2025), measuring open data sharing rates across major funders and
+journals using a PDF-first detection pipeline (MinerU + oddpub v7.2.3) with
+OpenAlex metadata.
 
-Full results are explorable at the interactive dashboard:
+The underlying analysis pipeline, datasets, and full results live in the OSM
+meta-repository, [nimh-dsst/open-science-metrics](https://github.com/nimh-dsst/open-science-metrics),
+which links to every component (pipeline, dashboard, preprint, and abstracts).
+Full results are also explorable interactively at
 https://www.opensciencemetrics.org
 
 ## Repository Structure
@@ -65,6 +69,16 @@ requirements (vertical orientation, must not exceed A0).
 - [osm-icssi-2026](https://github.com/nimh-dsst/osm-icssi-2026) - ICSSI 2026 extended abstract
 - [osm-2025-12-poster-incf](https://github.com/nimh-dsst/osm-2025-12-poster-incf) - INCF 2025 poster
 - [osm-dashboard](https://github.com/nimh-dsst/osm-dashboard) - interactive dashboard
+
+## Citation
+
+This poster is archived on Zenodo. Cite the concept DOI (always resolves to the
+latest version):
+
+> DOI: `10.5281/zenodo.XXXXXXX` (pending mint — see the Zenodo record)
+
+The underlying analysis, code, and data are in the OSM meta-repository,
+[nimh-dsst/open-science-metrics](https://github.com/nimh-dsst/open-science-metrics).
 
 ## License
 
