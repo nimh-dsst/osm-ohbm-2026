@@ -75,7 +75,7 @@ requirements (vertical orientation, must not exceed A0).
 This poster is archived on Zenodo. Cite the concept DOI (always resolves to the
 latest version):
 
-> DOI: `10.5281/zenodo.XXXXXXX` (pending mint — see the Zenodo record)
+> DOI: [10.5281/zenodo.20630081](https://doi.org/10.5281/zenodo.20630081)
 
 The underlying analysis, code, and data are in the OSM meta-repository,
 [nimh-dsst/open-science-metrics](https://github.com/nimh-dsst/open-science-metrics).
