@@ -1,6 +1,6 @@
 \documentclass{article}
 \input{preamble.tex}
-\title{Who funds Open Science? Tracking data sharing in publications across major funders}
+\title{Who Funds Open Science? Tracking Data Sharing in Publications Across Major Funders}
 \authors{Josh Lawrimore\textsuperscript{1}, Christoph Li\textsuperscript{2}, Dustin Moraczewski\textsuperscript{2}, Jean-Baptiste Poline\textsuperscript{3}, Adam Thomas\textsuperscript{2}}
 \affiliations{\textsuperscript{1}Clinical Monitoring Research Program Directorate, Frederick National Laboratory for Cancer Research. \textsuperscript{2}Data Science \& Sharing Team, National Institute of Mental Health. \textsuperscript{3}Department of Neurology and Neurosurgery, McGill University.}
 \QRcode{https://www.opensciencemetrics.org}                 % top-right: dashboard
@@ -20,10 +20,10 @@
         Open data sharing is central to the reproducibility and transparency of biomedical research, anchored by the FAIR principles for data stewardship~\cite{Wilkinson2016}. Funders, journals, and institutions increasingly \emph{mandate} sharing, yet measuring compliance at population scale remains difficult.
         \medskip
 
-        Text-mining the XML versions of open access articles systematically \emph{undercounts} data sharing: availability statements are often added late in production or appear in sections omitted from XML. In a landmark XML-based survey, open data rates reached only ${\sim}$15\% by 2020~\cite{Serghiou2021-pl}.
+        Text mining XML versions of open-access articles systematically \emph{undercounts} data sharing because availability statements are often added late in production or appear in sections omitted from XML. In a landmark XML-based survey, open data rates reached only ${\sim}$15\% by 2020~\cite{Serghiou2021-pl}.
         \medskip
 
-        We measure open data sharing across ${\sim}$784{,}000 recent biomedical articles using a \textbf{PDF-first} detection pipeline, then benchmark rates across major funders and journals.
+        We measured open data sharing across ${\sim}$784{,}000 recent biomedical articles using a \textbf{PDF-first} detection pipeline and benchmarked rates across major funders and journals.
     }
 
     \posterbox[
@@ -57,7 +57,7 @@
         \end{center}
         \smallskip
 
-        \textbf{Major biomedical funders}, ranked by open-data rate (see \emph{Methods} for the size filter). Solid bars: observed rate (PDF + XML); lighter bars: corrected estimate adjusting for XML undercount; whiskers: 95\% Wilson CIs; dashed line: 16.6\% funded-article baseline. Observed rates ranged from ${\sim}$10\% to ${\sim}$26\%: agencies with strong open-science cultures (ANR, the US and Swiss science foundations, Wellcome, DFG) reached up to ${\sim}$\textbf{1.6$\times$} the baseline, while the highest-volume funders (NSFC China, NIH) sat closer to it. Smaller and regional funders are excluded here, but several would rank at the very top --- e.g.\ the \emph{National Science Foundation of Sri Lanka} (27.7\%) and data-intensive research centers such as EMBL and SciLifeLab (45--53\%). The preprint ranks all 816 funders in full.
+        \textbf{Major biomedical funders}, ranked by open-data rate (see \emph{Methods} for the size filter). Solid bars: observed rate (PDF + XML); lighter bars: corrected estimate --- because mining XML alone misses data-availability statements present in the PDF, XML-only articles are adjusted upward using PDF-vs-XML correction factors; whiskers: 95\% Wilson CIs; dashed line: 16.6\% funded-article baseline. Observed rates ranged from ${\sim}$10\% to ${\sim}$26\%: agencies with strong open-science cultures (ANR, the US and Swiss science foundations, Wellcome, DFG) reached up to ${\sim}$\textbf{1.6$\times$} the baseline, while the highest-volume funders (NSFC China, NIH) sat closer to it. Smaller and regional funders are excluded here, but several would rank at the very top --- e.g.\ the \emph{National Science Foundation of Sri Lanka} (27.7\%) and data-intensive research centers such as EMBL and SciLifeLab (45--53\%). The preprint ranks all 816 funders in full.
     }
 
     % ===================== RIGHT COLUMN =====================
@@ -68,11 +68,11 @@
         color={COL4},
         width={0.5\linewidth-2\Ppadding-\Poffset},
     ]{\begin{itemize}
-        \item \textbf{More than tenfold} variation in open-data rates across funders and journals.
-        \item Open-data rate \textbf{8.7\%} across all articles, but \textbf{16.6\%} (nearly $2\times$) among articles that report funding.
-        \item PDF-based detection finds \textbf{${\sim}$52\% more} data sharing statements than XML alone.
+        \item Open-data rates varied \textbf{more than tenfold} across funders and journals.
+        \item Open-data rate \textbf{8.7\%} across all articles, but \textbf{16.6\%} (${\sim}$2-fold) among articles that report funding.
+        \item PDF-based detection found \textbf{${\sim}$52\% more} data-sharing statements than XML alone.
         \item Major funders reach observed rates above 20\% (corrected up to ${\sim}$28\%); top journals reach 70--86\% observed, with corrected estimates up to \textbf{92.9\%} (Nature Genetics).
-        \item Data sharing rates vary \emph{consistently} by funder --- helping funders learn which policies and practices most effectively incentivize sharing.
+        \item Data sharing rates vary \emph{consistently} by funder, helping funders identify which policies and practices most effectively incentivize sharing.
     \end{itemize}
     }
 

@@ -216,7 +216,7 @@ def _draw(
 
     legend = [
         Patch(facecolor=GREEN, edgecolor=GREEN, label="Observed (PDF + XML)"),
-        Patch(facecolor=GREEN_LIGHT, edgecolor=GREEN, label="Corrected estimate"),
+        Patch(facecolor=GREEN_LIGHT, edgecolor=GREEN, label="Corrected for XML undercount"),
     ]
     ax.legend(handles=legend, loc="lower center", bbox_to_anchor=(0.5, 1.0),
               ncol=2, fontsize=22, frameon=False, handlelength=1.4,
