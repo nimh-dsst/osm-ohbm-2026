@@ -1,0 +1,426 @@
+% osm-ohbm-2026-emergent-session.tex — OSM OHBM 2026 Open Science Room deck
+% 20-minute restructure: lead with the problem, focus on Open Science Metrics.
+% Build: tectonic -X compile osm-ohbm-2026-emergent-session.tex  (or `make slides`)
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{beamerpreamble.tex}
+
+% --- Link targets ---------------------------------------------------------
+\newcommand{\dashurl}{https://www.opensciencemetrics.org}
+\newcommand{\zenodourl}{https://doi.org/10.5281/zenodo.20630081}
+\newcommand{\sindexurl}{https://www.nei.nih.gov/research-and-training/research-news/nih-challenge-aimed-incentivizing-data-sharing-recognizes-phase-1-winners}
+\newcommand{\sindexplaturl}{https://www.freelancer.com/contest/nih-data-sharing-index-sindex-challenge-2470942}
+\newcommand{\transmitterurl}{https://www.thetransmitter.org/open-neuroscience-and-data-sharing/the-s-index-challenge-develop-a-metric-to-quantify-data-sharing-success/}
+\newcommand{\sindexorigurl}{https://doi.org/10.1001/jamapsychiatry.2016.2610}
+\newcommand{\oddpuburl}{https://github.com/quest-bih/oddpub}
+\newcommand{\mineruurl}{https://github.com/opendatalab/MinerU}
+\newcommand{\dataladurl}{https://www.datalad.org}
+\newcommand{\posterrepourl}{https://github.com/nimh-dsst/osm-ohbm-2026}
+
+% Bold inline header (kept black; green frame titles carry the identity).
+\newcommand{\hd}[1]{{\bfseries #1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Title
+\begin{frame}[plain]
+  \vfill
+  \begin{center}
+    {\LARGE\color{COLtitle}\bfseries How Should We Measure\\[2pt] Open Data Sharing?}\\[18pt]
+    {\normalsize Josh Lawrimore\textsuperscript{1}, Christoph Li\textsuperscript{2}, Dustin Moraczewski\textsuperscript{2},
+     Jean-Baptiste Poline\textsuperscript{3}, Adam Thomas\textsuperscript{2}}\\[6pt]
+    {\footnotesize\color{COLgrey}\textsuperscript{1}Frederick National Laboratory \;\textsuperscript{2}Data Science \& Sharing Team, NIMH \;\textsuperscript{3}McGill University}\\[16pt]
+    {\small\color{COLgrey}OHBM 2026 — Open Science Room — Emergent Session}
+  \end{center}
+  \vfill
+  \begin{center}
+    \includegraphics[height=1.1cm]{figures/NIH.png}\hspace{1.5cm}\includegraphics[height=1.1cm]{figures/DSST.png}
+  \end{center}
+\end{frame}
+
+% ================================================================ INTRO
+\begin{frame}{Open Science has won?}
+  \resetcolor
+  \vfill
+  \begin{center}
+    {\large At this meeting, you could be forgiven for thinking\\[4pt]
+     {\color{COLtitle}\bfseries Open Science has won.}}\\[14pt]
+    {\footnotesize\color{COLgrey} Preregistration, Open Science Awards, Reproducibility Challenges, etc.\ldots}
+  \end{center}
+  \vfill
+\end{frame}
+
+\begin{frame}{It hasn't}
+  \resetcolor
+  \begin{columns}[c]
+    \begin{column}{0.45\linewidth}
+      \begin{itemize}\setlength\itemsep{6pt}
+        \item Serghiou et al.\ (2021) screened the entirety of the PMC Open Access Collection.
+        \item Declared data sharing: \textbf{under 20\%} --- and climbing only slowly.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/data-sharing_overtime.png}\\[2pt]
+      {\scriptsize\color{COLgrey} Data- and code-sharing over time (Serghiou et al.\ 2021).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Spoiler: it's worse}
+  \resetcolor\posterbadge
+  \vfill
+  \begin{center}
+    {\large Re-screened with PDF-based detection on \textbf{784,262} recent articles,\\[4pt]
+     the real data-sharing baseline is}\\[10pt]
+    {\fontsize{52}{56}\selectfont\color{COLtitle}\bfseries 8.7\%}\\[10pt]
+    {\large --- under \textbf{10\%}.}
+  \end{center}
+  \vfill
+\end{frame}
+
+\begin{frame}{What would actually move the needle?}
+  \resetcolor
+  \begin{itemize}\setlength\itemsep{5pt}
+    \item Thirty years of advocacy and policy haven't pushed us past single digits.
+    \item What's missing isn't vague policies or awareness --- it's \textbf{incentives}.
+    \item \textbf{Who can create them?} The gatekeepers of publication:
+  \end{itemize}
+  \vspace{0.4em}
+  \begin{columns}
+    \begin{column}{0.5\linewidth}\centering{\Large\color{COLtitle}\bfseries Funders}\end{column}
+    \begin{column}{0.5\linewidth}\centering{\Large\color{COLtitle}\bfseries Journals}\end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{block}{How can \emph{we}, as a community, push them?}
+    Make data sharing \textbf{visible}: track which funders and journals actually produce
+    data-sharing papers --- and show everyone where they rank.
+  \end{block}
+\end{frame}
+
+% ================================================================ THREAD 1
+\sectionframe{The Challenge}{Measuring open science is hard}
+
+% --- S-index ---
+\begin{frame}{The Dream: a simple metric of sharing}
+  \resetcolor
+  \begin{itemize}\setlength\itemsep{3pt}
+    \item The term \textbf{S-index} was coined back in \textbf{2017} ---
+          \href{\sindexorigurl}{Olfson, Wall \& Blanco, \emph{JAMA Psychiatry} (2017)} --- and we
+          \emph{still} haven't settled how to implement it.
+    \item \textbf{2024} --- the NIH / National Eye Institute \textbf{Data Sharing Index (S-index) Challenge}:
+          a \textbf{\$1M} competition to finally build one (\href{\sindexurl}{nei.nih.gov}).
+    \item Counting a \emph{statement} is not the same as rewarding \emph{good} sharing.
+    \item A useful S-index should reward what we actually care about:
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{columns}
+    \begin{column}{0.32\linewidth}\centering{\color{COLtitle} FAIR-ness}\\{\footnotesize\color{COLgrey}findable, usable}\end{column}
+    \begin{column}{0.32\linewidth}\centering{\color{COLtitle} Reuse}\\{\footnotesize\color{COLgrey}does anyone use it?}\end{column}
+    \begin{column}{0.32\linewidth}\centering{\color{COLtitle} Downstream impact}\\{\footnotesize\color{COLgrey}what did it enable?}\end{column}
+  \end{columns}
+  \vspace{0.4em}
+  {\scriptsize\color{COLgrey} Ten Phase 1 teams; winner due mid-2026. (Details in the appendix.)}
+\end{frame}
+
+% --- The current state of detection ---
+\begin{frame}{The current state of measuring Data Sharing}
+  \resetcolor
+  \begin{columns}[T]
+    \begin{column}{0.56\linewidth}
+      {\small
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{oddpub} (v7.2.3): scans full text for data-/code-availability
+              statements using a curated dictionary of phrases, repositories, and
+              accession formats.
+        \item Open-source, deterministic, auditable --- a transparent baseline.
+        \item Its comprehensive regular-expression approach has \textbf{matched or
+              beaten genAI} on the binary ``is there open data?'' task --- a gap that
+              only \emph{very recently} began to close as LLMs moved onto full text (see refs).
+        \item We feed it text extracted by \textbf{MinerU} from PDFs.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.42\linewidth}
+      \begin{block}{Why the source format matters}
+        {\footnotesize PDF-based detection finds \textbf{${\sim}52\%$ more} open-data statements
+        than XML on the \emph{same} articles --- statements live in formatted
+        data-availability sections and supplements that XML markup drops.}
+      \end{block}
+      \vspace{0.8em}
+      \centering
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Why the headline number keeps dropping}
+  \resetcolor
+  The most-cited estimate --- Serghiou et al.\ (2021), \textbf{${\sim}15\%$} open data across
+  PMC open-access biomedicine --- predates three shifts:
+  \vspace{0.3em}
+  \begin{itemize}\setlength\itemsep{4pt}
+    \item \textbf{Stricter scoring rubric.} oddpub v7.x flags open data only for
+          field-specific / general-purpose repositories --- excluding supplement-only and
+          reuse cases --- pointing toward a markedly \emph{lower} (${\sim}5\%$) rate.
+    \item \textbf{XML vs.\ PDF.} that estimate was XML-based; PDF detection finds
+          substantially more (the ${\sim}52\%$ gap above).
+    \item \textbf{Mandated Data Availability Statements.} as journals require a DAS, oddpub's
+          \emph{sensitivity rises} (${\sim}52\%\rightarrow{\sim}62\%$ when a DAS is present)
+          while precision stays high (specificity ${\sim}97\%$).
+  \end{itemize}
+  \vspace{0.2em}
+  {\scriptsize\color{COLgrey} The moving target is exactly why a measured, reproducible baseline matters.}
+\end{frame}
+
+% ================================================================ THREAD 2
+\sectionframe{Keeping score}{Open Science Metrics}
+
+\begin{frame}{How our pipeline works}
+  \resetcolor\posterbadge
+  \begin{center}\footnotesize\color{COLgrey}
+    PubMed / PMC / OpenAlex \;$\rightarrow$\;
+    {\color{COLtitle}\bfseries NIH HPC Biowulf}: MinerU $+$ oddpub \;$\rightarrow$\;
+    {\color{COLtitle}\bfseries DataLad} registry ($+$ S3) \;$\rightarrow$\;
+    tables / dashboard
+  \end{center}
+  \vspace{0.1em}
+  {\footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\linewidth}
+      \begin{itemize}\setlength\itemsep{1.5pt}
+        \item \textbf{Corpus:} 784,262 open-access articles (2024--2025), within a registry tracking ${\sim}6.7$M PubMed records.
+        \item \textbf{Dual-source split:} 67.3\% read via PMC \textbf{XML}, 32.7\% via \textbf{PDF}; oddpub v7.2.3 detects the statements.
+        \item \textbf{MinerU:} ML PDF$\rightarrow$text preserving tables, supplements, data-availability sections.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\linewidth}
+      \begin{itemize}\setlength\itemsep{1.5pt}
+        \item \textbf{OpenAlex:} article metadata --- journal, institutions, and \textbf{funder} --- with funder names normalized via a curated alias map (NIH institutes $\rightarrow$ NIH).
+        \item \textbf{Compute:} the NIH HPC \textbf{Biowulf} cluster runs MinerU + oddpub at scale.
+        \item \textbf{Data backbone:} a \textbf{DataLad}/git-annex dataset versions the DuckDB registries (S3-backed); built with \textbf{agentic tools} (Claude / Claude Code).
+      \end{itemize}
+    \end{column}
+  \end{columns}}
+  \vspace{0.1em}
+  \begin{block}{Which PDFs do we download?}
+    {\footnotesize PDFs are costly to fetch and extract, so we don't grab all of them: we rank
+    \emph{XML-only} articles by expected impact --- high-miss-rate journals funded by
+    table-visible funders first --- to buy the most correction precision per PDF.}
+  \end{block}
+\end{frame}
+
+\begin{frame}{What ${\sim}784{,}000$ articles show}
+  \resetcolor\posterbadge
+  \begin{columns}[T]
+    \begin{column}{0.55\linewidth}
+      \begin{itemize}\setlength\itemsep{5pt}
+        \item Corpus: \textbf{784,262} open-access biomedical articles, Jan 2024--Jun 2025.
+        \item Overall data-sharing baseline: \textbf{8.7\%}.
+        \item Among articles with a \emph{detectable, declared} funder: \textbf{16.6\%}
+              (nearly all articles are funded --- this is the subset where funding is
+              declared in a way we can extract).
+        \item But the \textbf{spread is enormous} --- some journals exceed \textbf{85\%}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\linewidth}
+      \begin{block}{Open data is a landscape, not a number}
+        {\footnotesize Genomics, structural biology, and (increasingly) psychology lead;
+        much of biomedicine sits near the baseline.}
+      \end{block}
+      \vspace{0.5em}
+      {\scriptsize\color{COLgrey} Next two slides: the funder and journal rankings (also on Poster \#3304).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Big figures — title on the left, figure shifted right and maximized
+\begin{frame}[plain]
+  \posterbadge
+  \begin{columns}[c]
+    \begin{column}{0.17\linewidth}
+      \raggedright
+      {\large\color{COLtitle}\bfseries Open data\\ by funder}\\[6pt]
+      {\footnotesize\color{COLgrey}2024--2025\\ observed + corrected}
+    \end{column}
+    \begin{column}{0.83\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.82\paperheight,keepaspectratio]{figures/funders_open_data_2024_2025.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+  \posterbadge
+  \begin{columns}[c]
+    \begin{column}{0.17\linewidth}
+      \raggedright
+      {\large\color{COLtitle}\bfseries Open data\\ by journal}\\[6pt]
+      {\footnotesize\color{COLgrey}2024--2025\\ observed + corrected}
+    \end{column}
+    \begin{column}{0.83\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.82\paperheight,keepaspectratio]{figures/journals_open_data_2024_2025.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Dashboard
+\begin{frame}{Explore it yourself: \texttt{opensciencemetrics.org}}
+  \resetcolor\posterbadge
+  \begin{center}
+    \includegraphics[width=\linewidth,height=0.74\paperheight,keepaspectratio]{figures/dashboard_opensciencemetrics.png}
+  \end{center}
+  \vspace{-0.3em}
+  \begin{center}{\footnotesize\color{COLgrey} Live, filterable rates for funders and journals --- observed and corrected.}\end{center}
+\end{frame}
+
+% ================================================================ TAKE-HOMES
+\begin{frame}{Take-homes}
+  \resetcolor
+  \begin{itemize}\setlength\itemsep{6pt}
+    \item After ${\sim}30$ years of open-science policy and advocacy, data sharing in publications remains \textbf{under 10\%}.
+    \item \textbf{Funders and journals} are best positioned to speed adoption.
+    \item Open-data rates vary \textbf{more than tenfold} across funders and journals.
+    \item Major funders reach observed rates \textbf{above 20\%} (corrected up to ${\sim}28\%$); top journals reach \textbf{70--86\%} observed, with corrected estimates up to \textbf{92.9\%}.
+    \item Help us make sure your program officers, editors, reviewers --- everyone in between ---
+          know where their employer falls in the rankings at \href{\dashurl}{\textbf{opensciencemetrics.org}}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Close
+\begin{frame}[plain]{Explore, and find me at the board}
+  \vspace{0.3em}
+  \begin{center}
+    {\large\color{COLtitle}\bfseries Poster \#3304 --- up Wednesday \& Thursday}\\[3pt]
+    {\footnotesize\color{COLgrey} ``Who Funds Open Science? Tracking Data Sharing Across Major Funders''}
+  \end{center}
+  \vfill
+  \begin{center}
+    \qrtile{\dashurl}{Dashboard}{opensciencemetrics.org}\hspace{2cm}%
+    \qrtile{\zenodourl}{Code \& Data}{10.5281/zenodo.20630081}
+  \end{center}
+  \vfill
+  \begin{center}
+    {\color{COLtitle}\bfseries Now: where does \emph{your} funder / journal rank? \quad Open floor.}\\[8pt]
+    \includegraphics[height=1.0cm]{figures/NIH.png}\hspace{1.5cm}\includegraphics[height=1.0cm]{figures/DSST.png}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- Acknowledgements
+\begin{frame}{Acknowledgements}
+  \resetcolor
+  Thanks for contributions, comments, and support on both this and earlier versions of this project:
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \begin{column}{0.5\linewidth}
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item David Kennedy
+        \item John Lee
+        \item Juan Antonio Lossio-Ventura
+        \item Brent McPherson
+        \item Dylan Nielson
+        \item Kendra Oudyk
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\linewidth}
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Francisco Pereira
+        \item Heather Piwowar
+        \item Jason Priem
+        \item Travis Riddle
+        \item David Siedband
+        \item The Tanenbaum Open Science Institute (TOSI)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  {\footnotesize This work used the NIH HPC Biowulf cluster (\texttt{hpc.nih.gov}).
+  Funded by the NIMH Intramural Research Program (ZICMH002960) and, in part, the National
+  Cancer Institute (75N91019D00024).}
+\end{frame}
+
+% ---------------------------------------------------------------- References (for the PDF)
+\begin{frame}{References \& links}
+  \resetcolor
+  {\scriptsize
+  \hd{This work}\;
+  \href{\dashurl}{opensciencemetrics.org} \textbullet\;
+  \href{\zenodourl}{Zenodo 10.5281/zenodo.20630081} \textbullet\;
+  \href{\posterrepourl}{github.com/nimh-dsst/osm-ohbm-2026}
+  \par\smallskip
+  \hd{Tooling}\;
+  \href{\oddpuburl}{oddpub (quest-bih/oddpub)} \textbullet\;
+  \href{\mineruurl}{MinerU} \textbullet\;
+  \href{\dataladurl}{DataLad}
+  \par\smallskip
+  \hd{S-index challenge}\;
+  \href{\sindexorigurl}{Olfson et al.\ 2017 (origin of the term)} \textbullet\;
+  \href{\sindexurl}{NEI Phase 1 announcement} \textbullet\;
+  \href{\sindexplaturl}{challenge platform (Freelancer)} \textbullet\;
+  \href{\transmitterurl}{The Transmitter overview}
+  \par\medskip
+  \hd{Foundational work behind Phase 1 teams} (proposals themselves are not public)
+  \begin{itemize}\setlength\itemsep{0pt}
+    \item Sakal --- Hood \& Sutherland, \emph{Ecol.\ Evol.} 2021: \href{https://doi.org/10.1002/ece3.8126}{10.1002/ece3.8126}
+    \item Redd/Champieux --- \emph{PLOS Comp.\ Biol.} 2023: \href{https://doi.org/10.1371/journal.pcbi.1011136}{10.1371/journal.pcbi.1011136}
+    \item Patel --- FAIR-BioRS, \emph{Sci.\ Data} 2023: \href{https://doi.org/10.1038/s41597-023-02463-x}{10.1038/s41597-023-02463-x}
+    \item Dichter/Ly/R\"ubel --- DANDI, \emph{Sci.\ Data} 2025: \href{https://doi.org/10.1038/s41597-025-06285-x}{10.1038/s41597-025-06285-x}
+    \item Wu --- AI in ophthalmology, \emph{IOVS} 2024: \href{https://doi.org/10.1167/iovs.65.6.21}{10.1167/iovs.65.6.21}
+    \item Wells --- rtransparent, \emph{PLOS Biol.} 2021: \href{https://doi.org/10.1371/journal.pbio.3001107}{10.1371/journal.pbio.3001107}
+    \item Xu --- DataMed, \emph{JAMIA} 2018: \href{https://doi.org/10.1093/jamia/ocx121}{10.1093/jamia/ocx121}
+  \end{itemize}}
+\end{frame}
+
+% ================================================================ APPENDIX
+\sectionframe{Appendix}{S-index challenge --- details}
+
+\begin{frame}{S-index Challenge --- Phase 1 results}
+  \resetcolor
+  {\footnotesize
+  \hd{Seven finalists} (\$15,000 each; advance to Phase 2):
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Griffin Weber (BIDMC/Harvard) + Börner, Brand, Holmes \emph{et al.} --- composite, ecosystem-integrated index
+    \item Shuhan He (ConductScience / Harvard MGH) --- \emph{SHARE Index} (metric + FAIR-by-design platform)
+    \item Taom Sakal (Great Ecology) --- ``how many researchers has your data enabled?'' (reuse-count)
+    \item Kuan-lin Huang (Icahn Mount Sinai) --- adaptive FAIR, fast, far-reaching metric
+    \item Travis Redd (OHSU Casey Eye) + Newman-Casey, Champieux --- responsible, impactful sharing
+    \item Bhavesh Patel (CalMI2 / FAIR Data Innovations Hub) --- a simple, field-aware S-index
+    \item Hua Xu (Yale BIDS) --- refined index to reward biomedical data \emph{reuse} (DataMed lineage)
+  \end{itemize}
+  \vspace{2pt}
+  \hd{Honorable mentions} (\$2,500 each):
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item[{\textcolor{COLtitle}{$\blacktriangleright$}}] \normalcolor\textbf{Benjamin Dichter (CatalystNeuro)} --- w/ Ryan Ly, Stephanie Prince, Oliver R\"ubel (LBNL):
+          \emph{FAIR-enhanced S-index} \hfill{\color{COLaccent}\bfseries our community $\rightarrow$ NWB / DANDI}\normalcolor
+    \item Yue Wu (U.\ Washington) \quad\textbullet\quad Ann Wells (Jackson Lab) --- Quantifying Research Transparency
+  \end{itemize}}
+  \vspace{1pt}
+  {\scriptsize\color{COLgrey} Source: \href{\sindexurl}{NEI Phase 1 winners announcement} (Sep 16, 2025). Proposals themselves are not public.}
+\end{frame}
+
+\begin{frame}{What happens next --- Phase 2}
+  \resetcolor
+  \begin{columns}[T]
+    \begin{column}{0.54\linewidth}
+      \begin{itemize}\setlength\itemsep{4pt}
+        \item Seven finalists refine and expand their concepts into \textbf{implementable} proposals.
+        \item Teams may add members, but the \textbf{lead and registered entity stay fixed}.
+        \item \textbf{Grand prize \$500,000}; the remainder split among the next two top teams.
+        \item Proposals are private (hosted on Freelancer); the winner isn't public yet.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\linewidth}
+      \footnotesize
+      \begin{block}{Phase 2 timeline}
+        \begin{tabular}{@{}ll@{}}
+          Submissions open & Sep 17, 2025 \\
+          Submission deadline & Feb 13, 2026 \\
+          Judging & Mar--Apr 2026 \\
+          \textbf{Grand prize} & \textbf{mid-2026} \\
+        \end{tabular}
+      \end{block}
+      {\scriptsize\color{COLgrey} Validating any of these at population scale will need exactly the
+      corpus-wide measurement OSM already does.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

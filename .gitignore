@@ -10,6 +10,9 @@
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+*.nav
+*.snm
+*.vrb
 
 # Tectonic cache
 .tectonic/

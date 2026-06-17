@@ -1,0 +1,94 @@
+% beamerpreamble.tex — OSM OHBM 2026 Open Science Room emergent-session slides
+% Reuses the poster's Roboto + forest-green identity (see latex-poster/preamble.tex).
+% Compiled with tectonic (XeTeX), consistent with the poster toolchain.
+
+% --- Fonts: Roboto via fontspec, loaded from the tectonic bundle by filename ---
+% (Same approach as the poster preamble. Do NOT add [T1]{fontenc} — under XeTeX
+% it forces a serif Latin Modern fallback instead of Roboto.)
+\usepackage{fontspec}
+\setsansfont{Roboto}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+]
+\setmainfont{Roboto}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+]
+
+\usepackage{qrcode}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{tikz}
+
+% --- Colors: OSM forest-green scheme, shared with the poster/INCF deck ---
+\definecolor{COLtitle}{HTML}{38761d}   % forest green (primary)
+\definecolor{COLaccent}{HTML}{6aa84f}  % lighter green
+\definecolor{COLgrey}{HTML}{595959}
+\definecolor{darkblue}{RGB}{46,117,182}
+
+% --- Beamer theme ---
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=COLtitle}
+\setbeamercolor{title}{fg=COLtitle}
+\setbeamercolor{frametitle}{fg=COLtitle}
+\setbeamercolor{itemize item}{fg=COLtitle}
+\setbeamercolor{itemize subitem}{fg=COLaccent}
+\setbeamercolor{enumerate item}{fg=COLtitle}
+\setbeamercolor{normal text}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamertemplate{itemize item}{\textbullet}
+
+% No footer.
+\setbeamertemplate{footline}{}
+
+% Frame-title color bleed fix. Under xelatex/xdvipdfmx the green frametitle fg
+% color can persist as the PDF "current color" and bleed into the slide body on
+% viewers that don't reset it (poppler/Preview/Chrome; gs happens to reset it).
+% A reset inside the (boxed) frametitle template does NOT reach the body stream,
+% so we expose a \resetcolor macro and call it at the top of at-risk frames.
+\newcommand{\resetcolor}{\normalcolor\color{black}}
+
+% Clickable, uncluttered hyperlinks (no boxes). Most links are meant to be
+% followed from the committed PDF, not read aloud during the talk.
+\hypersetup{colorlinks=true,urlcolor=darkblue,linkcolor=darkblue}
+
+% --- Helpers ---
+% A QR "tile": bold label above, QR in the middle, small link below.
+% #1 = URL/target, #2 = label above, #3 = link text below
+% Fixed-width tile so the label never wraps and the link never clips,
+% regardless of the surrounding column width.
+\newcommand{\qrtile}[3]{%
+  \begin{minipage}[t]{4.6cm}\centering
+    {\bfseries\color{COLtitle}\mbox{#2}}\\[4pt]
+    {\color{black}\qrcode[nolink,height=2.6cm]{#1}}\\[4pt]
+    {\footnotesize\color{COLgrey}\href{#1}{#3}}%
+  \end{minipage}}
+
+% Upper-right "More at Poster #3304" badge (absolute overlay; call anywhere in a frame).
+% Shipped in a zero-dimension box so it never affects the frame's vertical layout.
+\newcommand{\posterbadge}{%
+  \setbox0=\hbox{\begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,font=\scriptsize\bfseries,text=COLtitle,inner sep=0pt]
+      at ([shift={(-0.45cm,-0.4cm)}]current page.north east) {More at Poster \#3304};
+  \end{tikzpicture}}%
+  \ht0=0pt \dp0=0pt \wd0=0pt \box0\ignorespaces}
+
+% Section divider frame
+\newcommand{\sectionframe}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    \begin{center}
+      {\footnotesize\color{COLaccent}\bfseries #1}\\[6pt]
+      {\Huge\color{COLtitle}\bfseries #2}
+    \end{center}
+    \vfill
+  \end{frame}}
