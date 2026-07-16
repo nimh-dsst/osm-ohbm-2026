@@ -1,9 +1,9 @@
-# Open Science Metrics - OHBM 2026 Poster
+# Open Science Metrics - OHBM 2026 Poster & Slides
 
 **Conference:** Organization for Human Brain Mapping (OHBM) 2026 Annual Meeting
 **Location:** Bordeaux, France (Palais 2 l'Atlantique)
 **Dates:** June 15-18, 2026
-**Format:** A0 portrait poster (LaTeX)
+**Format:** A0 portrait poster + emergent-session slides (LaTeX)
 
 ## Overview
 
@@ -14,6 +14,12 @@ cross-sectional analysis of ~784,000 open access biomedical research articles
 (Jan 2024 - Jun 2025), measuring open data sharing rates across major funders and
 journals using a PDF-first detection pipeline (MinerU + oddpub v7.2.3) with
 OpenAlex metadata.
+
+It also contains the companion slide deck for the OHBM 2026 Open Science Room
+emergent session *How Should We Measure Open Data Sharing?*, which presents the
+same analysis in a 20-minute talk covering the motivation (declared data sharing
+remains below 10%), the NIH S-Index challenge, the detection pipeline, and the
+funder/journal rankings.
 
 The underlying analysis pipeline, datasets, and full results live in the OSM
 meta-repository, [nimh-dsst/open-science-metrics](https://github.com/nimh-dsst/open-science-metrics),
@@ -30,18 +36,23 @@ osm-ohbm-2026/
 │   ├── preamble.tex      # A0 portrait setup, colors, fonts, macros
 │   ├── references.bib    # Cited references
 │   └── figures/          # Funder figure + institutional logos
-├── Makefile              # `make compile` -> latex-poster/osm-ohbm-2026-poster.pdf
+├── latex-emrg-sess-slides/
+│   ├── osm-ohbm-2026-emergent-session.tex   # Beamer slide deck
+│   ├── beamerpreamble.tex                   # 16:9 setup, colors, fonts
+│   └── figures/          # Funder/journal/dashboard figures + logos
+├── Makefile              # `make compile` (poster) / `make slides` (deck)
 ├── LICENSE               # CC0 1.0
 └── README.md
 ```
 
-## Building the Poster
+## Building the Poster and Slides
 
 Requires `tectonic` (and `biber`), available in the shared OSM venv
 (`~/proj/osm/venv/bin/`):
 
 ```bash
 make compile          # builds latex-poster/osm-ohbm-2026-poster.pdf
+make slides           # builds latex-emrg-sess-slides/osm-ohbm-2026-emergent-session.pdf
 make clean            # removes LaTeX auxiliary files
 ```
 

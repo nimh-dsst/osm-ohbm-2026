@@ -35,5 +35,5 @@ clean:
 help:
 	@echo "Targets:"
 	@echo "  compile  - build latex-poster/osm-ohbm-2026-poster.pdf with tectonic"
-	@echo "  slides   - build latex-emrg-sess-slides/slides.pdf with tectonic"
+	@echo "  slides   - build latex-emrg-sess-slides/osm-ohbm-2026-emergent-session.pdf with tectonic"
 	@echo "  clean    - remove LaTeX auxiliary files"
